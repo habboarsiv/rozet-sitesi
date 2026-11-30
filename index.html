@@ -221,6 +221,7 @@ dialog p{margin:0 20px 12px;color:var(--mute)}
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="hero.css">
 <link rel="stylesheet" href="foto.css">
+<link rel="stylesheet" href="oyuncu.css">
 </head>
 <body data-sec="R">
 <header class="hero">
@@ -340,6 +341,7 @@ dialog p{margin:0 20px 12px;color:var(--mute)}
 <script src="site.js"></script>
 <script src="dil.js"></script>
 <script src="foto-ui.js"></script>
+<script src="oyuncu-ui.js"></script>
 <script src="mobi-ui.js"></script>
 <script src="haber-ui.js"></script>
 <script src="promolar.js"></script>
@@ -613,7 +615,7 @@ var GECMIS_API="https://habbo-gecmis.habboarsiv-api.workers.dev/";
     var ad=$("un").value.trim(),otel=$("uh").value;
     if(!ad){mesaj("Bir kullanıcı adı yazın.");return}
     var taban=HABBO_ADRES[otel]+"/api/public/users";
-    mesaj("Sorgulanıyor…");
+    if(window.OYUNCU_UI)OYUNCU_UI.yukleniyor($("ud"));else mesaj("Sorgulanıyor…");
     var gp=gecmisAl(ad,otel);
     iste(taban+"?name="+encodeURIComponent(ad)).then(function(u){
       if(!u||!u.uniqueId)throw {kod:404};
@@ -658,6 +660,8 @@ var GECMIS_API="https://habbo-gecmis.habboarsiv-api.workers.dev/";
   }
   function bos(t){var p=document.createElement("p");p.className="msg";p.textContent=t;return p}
   function ciz(u,otel,rozetler,p,g){
+    // Yeni görünüm (oyuncu-ui.js) yüklüyse çizimi ona bırak; yüklenmediyse aşağıdaki eski görünüm çalışır
+    if(window.OYUNCU_UI){OYUNCU_UI.ciz({u:u,otel:otel,rozetler:rozetler,p:p,g:g,arsiv:arsiv,sira:sira,liste:liste,gun:gun,iste:iste,kok:$("ud"),sorgula:function(ad){$("un").value=ad;sorgula()}});return}
     var ud=$("ud");ud.innerHTML="";
     var ust=div("uk",""),av=div("av",""),im=new Image();
     im.alt="";im.src=HABBO_ADRES[otel]+"/habbo-imaging/avatarimage?figure="+encodeURIComponent(u.figureString||"")+"&size=l&direction=2&head_direction=3&headonly=1";
@@ -671,6 +675,7 @@ var GECMIS_API="https://habbo-gecmis.habboarsiv-api.workers.dev/";
     var sekmeler=[["r","Rozetler ("+rozetler.length.toLocaleString("tr-TR")+")"]];
     if(g)sekmeler.push(["h","Geçmiş"]);
     if(p){sekmeler.push(["g","Gruplar ("+gruplar.length+")"],["o","Odalar ("+odalar.length+")"])}
+    if(window.FOTO_UI&&FOTO_UI.oyuncuFotolari&&u.uniqueId)sekmeler.push(["f","Fotoğraflar"]);
     sekmeler.push(["b","Başarımlar"]);
     var nav=div("pnb",""),alan=div("",""),aktif="r",basarimYuklendi=false;
     function sekme(){
@@ -680,6 +685,7 @@ var GECMIS_API="https://habbo-gecmis.habboarsiv-api.workers.dev/";
       if(aktif==="h")gecmisCiz(alan);
       if(aktif==="g")grupCiz(alan);
       if(aktif==="o")odaCiz(alan);
+      if(aktif==="f")FOTO_UI.oyuncuFotolari(alan,{ad:u.name,otel:otel,id:u.uniqueId});
       if(aktif==="b")basarimCiz(alan);
     }
     sekmeler.forEach(function(s){var b=document.createElement("button");b.type="button";b.className="pn";b.dataset.s=s[0];b.textContent=s[1];b.onclick=function(){aktif=s[0];sekme()};nav.appendChild(b)});
