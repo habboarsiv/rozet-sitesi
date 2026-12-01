@@ -26,7 +26,7 @@
     f_tekrar: "Tekrar dene", f_otel: "Otel", f_stCekti: "Çektiği fotoğraf", f_stAlinan: "Aldığı beğeni",
     f_oyuncuFoto: "Bu oyuncunun fotoğrafları", f_oyBos: "Bu oyuncunun yayınlanmış fotoğrafı yok.",
     f_habboAra: "Habbo'da ara", f_bulunamadi: "Bu adda bir oyuncu bulunamadı.", f_aramaHata: "Oyuncu şu an aranamadı. Biraz sonra tekrar dene.",
-    f_once: "{t} önce", f_sinir: "En yeni {n} fotoğraf gösteriliyor.",
+    f_once: "{t} önce", f_tumu: "Tümünü gör", f_sinir: "En yeni {n} fotoğraf gösteriliyor.",
     tumOtel: "Tüm oteller", yeni: "Yeniden eskiye", daha: "Daha fazla göster", gorselYok: "Görsel yok", tarih: "Tarih", yukleniyor: "Yükleniyor...",
   };
   const t = k => (typeof DIL !== "undefined" && DIL.T && DIL.T[k]) ? DIL.t(k) : (TR[k] || k);
@@ -70,8 +70,9 @@
   }
 
   let kok, dlg, kuruldu = false, ix = -1, gosterilen = 0, seq = 0, aramaSeq = 0, tumHata = false;
+  let lbListe = [], lbOyuncu = null;   // büyütme penceresinin gezdiği liste ve içinde bulunduğu oyuncu (varsa)
   let tum = [], liste = [], hatali = [];
-  const UI = {}, DR = {}, veri = {}, oyuncuFoto = {}, tamDurum = {}, tamZaman = {};
+  const UI = {}, DR = {}, veri = {}, oyuncuFoto = {}, tamDurum = {}, tamZaman = {}, istekler = {};
   // oyuncu: şu an gösterilen oyuncu {ad, otel, id} ya da null (null ise son paylaşılanlar akışı görünür)
   const S = { otel: "tr", sirala: "yeni", oyuncu: null, not: null };   // not: "bulunamadi" | "hata" | null
   const ank = e => e.ad.toLocaleLowerCase("tr") + "|" + e.otel;   // oyuncu anahtarı: ad + otel (aynı ad başka otelde başka kişi olabilir)
@@ -119,17 +120,20 @@
   }
 
   // Oyuncunun tüm fotoğrafları: Habbo'nun oyuncuya özel akışı (son paylaşılanlar akışına bakılmaz)
-  async function tamFotoCek(e) {
+  function tamFotoCek(e) {
     const k = ank(e);
-    if (tamDurum[k] === "yukleniyor") return;
-    if (tamDurum[k] === "tamam" && Date.now() - tamZaman[k] < TAZE_MS) return;
-    if (!KIMLIK_RE.test(e.id || "")) { tamDurum[k] = "yok"; return; }
+    if (istekler[k]) return istekler[k];   // aynı oyuncu için istek zaten sürüyor
+    if (tamDurum[k] === "tamam" && Date.now() - tamZaman[k] < TAZE_MS) return Promise.resolve();
+    if (!KIMLIK_RE.test(e.id || "")) { tamDurum[k] = "yok"; return Promise.resolve(); }
     tamDurum[k] = "yukleniyor";
-    try {
-      oyuncuFoto[k] = await workerCek(e.otel, e.id);
-      tamDurum[k] = "tamam"; tamZaman[k] = Date.now();
-    } catch { tamDurum[k] = "yok"; }
-    if (S.oyuncu && ank(S.oyuncu) === k) ciz();
+    istekler[k] = workerCek(e.otel, e.id)
+      .then(l => { oyuncuFoto[k] = l; tamDurum[k] = "tamam"; tamZaman[k] = Date.now(); })
+      .catch(() => { tamDurum[k] = "yok"; })
+      .then(() => {
+        delete istekler[k];
+        if (S.oyuncu && ank(S.oyuncu) === k) ciz();
+      });
+    return istekler[k];
   }
 
   // Habbo'nun herkese açık kullanıcı sorgusu: adı kimliğe çevirir
@@ -144,19 +148,19 @@
     } finally { clearTimeout(z); }
   }
 
-  function sirala(l) {
-    l.sort(S.sirala === "begeni"
+  function sirala(l, tur) {
+    l.sort((tur || S.sirala) === "begeni"
       ? (a, b) => b.begeniler.length - a.begeniler.length || b.zaman - a.zaman
       : (a, b) => b.zaman - a.zaman);
     return l;
   }
 
   /* ---------- liste ---------- */
-  function iskeletEkle() {
-    for (let i = 0; i < 12; i++) {
+  function iskeletEkle(hedef, adet) {
+    for (let i = 0; i < (adet || 12); i++) {
       const k = el("div", "fo-k sk"), g = el("span", "fo-img yuk");
       k.append(g, el("span", "fo-alt"));
-      UI.grid.append(k);
+      (hedef || UI.grid).append(k);
     }
   }
   function iskelet() {
@@ -165,7 +169,7 @@
     iskeletEkle();
   }
 
-  function kart(f) {
+  function kart(f, baglam) {
     const b = el("button", "fo-k"); b.type = "button";
     const g = el("span", "fo-img yuk"), im = new Image();
     im.alt = ""; im.loading = "lazy"; im.decoding = "async";
@@ -180,7 +184,7 @@
     met.append(el("b", "", f.ceken), el("small", "", goreli(f.zaman)));
     alt.append(avatar(f.ceken, f.otel, "kucuk"), met);
     b.append(g, alt);
-    b.onclick = () => buyut(f);
+    b.onclick = () => buyut(f, baglam);
     return b;
   }
 
@@ -333,6 +337,8 @@
   // Bu bölümde oyuncunun tüm fotoğraflarını açar (kimlik biliniyorsa doğrudan, bilinmiyorsa Habbo'da adı aratarak)
   function oyuncuAc(ad, otel, id) {
     dlg.close();
+    const bolum = document.getElementById("fts"), sekme = document.getElementById("mF");
+    if (bolum && bolum.hidden && sekme) sekme.click();   // Oyuncular gibi başka bir sekmedeysek Fotoğraflar sekmesine geç
     if (KIMLIK_RE.test(id || "")) oyuncuSec({ ad, otel, id }); else ara(ad, otel);
     if (UI.tools) UI.tools.scrollIntoView({ block: "start" });
   }
@@ -361,10 +367,14 @@
     DR.img.onerror = () => { if (DR.img.src !== f.onizleme) DR.img.src = f.onizleme; };
 
     DR.ceken.textContent = "";
+    const ayni = lbOyuncu && lbOyuncu.otel === f.otel && lbOyuncu.ad.toLocaleLowerCase("tr") === f.ceken.toLocaleLowerCase("tr");
     const ad = el("button", "fd-ad", f.ceken); ad.type = "button"; ad.title = t("f_oyuncuFoto");
-    ad.onclick = () => oyuncuAc(f.ceken, f.otel, f.cekenId);
-    const sq = el("button", "fd-sorgu", t("f_sorgula")); sq.type = "button"; sq.onclick = () => oyuncuyaGit(f.ceken, f.otel);
-    const kim = el("div", "fd-kim"); kim.append(ad, el("small", "", t("f_ceken") + " · " + goreli(f.zaman)), sq);
+    ad.onclick = ayni ? () => dlg.close() : () => oyuncuAc(f.ceken, f.otel, f.cekenId);
+    const kim = el("div", "fd-kim"); kim.append(ad, el("small", "", t("f_ceken") + " · " + goreli(f.zaman)));
+    if (!ayni) {
+      const sq = el("button", "fd-sorgu", t("f_sorgula")); sq.type = "button"; sq.onclick = () => oyuncuyaGit(f.ceken, f.otel);
+      kim.append(sq);
+    }
     DR.ceken.append(avatar(f.ceken, f.otel, "orta"), kim);
 
     DR.bilgi.textContent = "";
@@ -380,18 +390,20 @@
 
     begenenCiz(f, false);
     DR.ac.href = f.url;
-    DR.on.hidden = ix <= 0; DR.sn.hidden = ix >= liste.length - 1;
+    DR.on.hidden = ix <= 0; DR.sn.hidden = ix >= lbListe.length - 1;
   }
 
-  function buyut(f) {
-    ix = liste.indexOf(f); doldur(f);
+  function buyut(f, baglam) {
+    lbListe = baglam ? baglam.liste() : liste;
+    lbOyuncu = baglam ? baglam.oyuncu : S.oyuncu;
+    ix = lbListe.indexOf(f); doldur(f);
     if (!dlg.open) dlg.showModal();
     DR.liste.scrollTop = 0; dlg.querySelector(".fd-in").scrollTop = 0;
   }
   function git(d) {
     const j = ix + d;
-    if (j < 0 || j >= liste.length) return;
-    ix = j; doldur(liste[j]);
+    if (j < 0 || j >= lbListe.length) return;
+    ix = j; doldur(lbListe[j]);
   }
 
   function diyalogKur() {
@@ -412,6 +424,80 @@
     dlg.addEventListener("keydown", e => { if (e.key === "ArrowLeft") git(-1); else if (e.key === "ArrowRight") git(1); });
     dlg.addEventListener("close", () => { DR.img.onerror = null; DR.img.removeAttribute("src"); });
     document.body.append(dlg);
+  }
+
+  /* ---------- Oyuncular sekmesindeki oyuncu kartı: "Fotoğraflar" sekmesi ---------- */
+  // kok: sekmenin içeriğinin çizileceği kutu,  o: { ad, otel, id } (id: Habbo kimliği, hhtr-...)
+  function gomulu(kok, o) {
+    if (!dlg) diyalogKur();
+    const e = { ad: o.ad, otel: o.otel, id: o.id }, k = ank(e);
+    let l = [], g = 0, sr = "yeni";
+    kok.textContent = "";
+    const bar = el("div", "us"), sel = el("select");
+    sel.setAttribute("aria-label", t("yeni") + " / " + t("f_begeni"));
+    sel.add(new Option(t("yeni"), "yeni")); sel.add(new Option(t("f_begeni"), "begeni"));
+    bar.append(sel);
+    const stat = el("div", "stat"), grid = el("div", "fo-grid"), more = el("button", "more");
+    more.type = "button"; more.hidden = true;
+    kok.append(bar, stat, grid, more);
+    const baglam = { liste: () => l, oyuncu: e };
+
+    function daha2() {
+      const son = Math.min(g + SAYFA, l.length), frag = document.createDocumentFragment();
+      for (let i = g; i < son; i++) frag.append(kart(l[i], baglam));
+      grid.append(frag); g = son;
+      const kalan = l.length - g;
+      more.hidden = kalan <= 0;
+      more.textContent = t("daha") + " (" + sayi(kalan) + ")";
+    }
+    function ciz2() {
+      grid.textContent = ""; stat.textContent = ""; more.hidden = true; g = 0;
+      const d = tamDurum[k];
+      if (d === "yok") {
+        const kutu = el("div", "fo-bos"), b = el("button", "more", t("f_tekrar")); b.type = "button";
+        b.onclick = () => { delete tamDurum[k]; bitir(); };
+        kutu.append(el("p", "empty", t("f_hata")), b); grid.append(kutu); return;
+      }
+      if (d !== "tamam") { stat.textContent = t("yukleniyor"); iskeletEkle(grid); return; }
+      l = sirala(oyuncuFoto[k].slice(), sr);
+      stat.append(el("strong", "", sayi(l.length) + " " + t("f_say")));
+      if (l.length) stat.append(el("span", "fo-uyari", t("f_stAlinan") + ": " + sayi(l.reduce((n, f) => n + f.begeniler.length, 0))));
+      if (l.length >= EN_COK) stat.append(el("span", "fo-uyari", t("f_sinir").replace("{n}", sayi(EN_COK))));
+      if (!l.length) { const kutu = el("div", "fo-bos"); kutu.append(el("p", "empty", t("f_oyBos"))); grid.append(kutu); return; }
+      daha2();
+    }
+    function bitir() {
+      const s = tamFotoCek(e);
+      ciz2();   // "yükleniyor" ya da (önbellekteyse) fotoğraflar hemen görünür
+      s.then(() => { if (kok.isConnected !== false) ciz2(); });
+    }
+    more.onclick = daha2;
+    sel.onchange = () => { sr = sel.value; ciz2(); };
+    bitir();
+  }
+
+  // Oyuncu kartının "Genel" sekmesi: oyuncunun en yeni fotoğraflarından küçük bir şerit.
+  // adet: kaç fotoğraf gösterilsin,  tumu: "Tümünü gör" düğmesine basılınca çalışan işlev (Fotoğraflar sekmesine geçmek için)
+  function serit(kok, o, adet, tumu) {
+    if (!dlg) diyalogKur();
+    const e = { ad: o.ad, otel: o.otel, id: o.id }, k = ank(e);
+    kok.textContent = "";
+    const iskeletKutu = el("div", "fo-grid serit");
+    kok.append(iskeletKutu); iskeletEkle(iskeletKutu, adet);
+    return tamFotoCek(e).then(() => {
+      if (kok.isConnected === false) return;
+      kok.textContent = "";
+      if (tamDurum[k] !== "tamam") { kok.append(el("p", "fo-sm", t("f_hata"))); return; }
+      const l = sirala((oyuncuFoto[k] || []).slice(), "yeni");
+      if (!l.length) { kok.append(el("p", "fo-sm", t("f_oyBos"))); return; }
+      const baglam = { liste: () => l, oyuncu: e }, g = el("div", "fo-grid serit"), frag = document.createDocumentFragment();
+      l.slice(0, adet).forEach(f => frag.append(kart(f, baglam)));
+      g.append(frag); kok.append(g);
+      if (tumu && l.length > adet) {
+        const b = el("button", "fo-tumu", t("f_tumu") + " (" + sayi(l.length) + ") →"); b.type = "button"; b.onclick = tumu;
+        kok.append(b);
+      }
+    });
   }
 
   /* ---------- sayfa iskeleti ---------- */
@@ -460,9 +546,9 @@
   }
 
   function ac() {
-    if (!kuruldu) { if (!kur()) return; diyalogKur(); kuruldu = true; }
+    if (!kuruldu) { if (!kur()) return; if (!dlg) diyalogKur(); kuruldu = true; }   // pencere oyuncu kartından önce kurulmuş olabilir
     if (S.oyuncu) { tamFotoCek(S.oyuncu); ciz(); } else yukle();
   }
 
-  window.FOTO_UI = { ac };
+  window.FOTO_UI = { ac, oyuncuFotolari: gomulu, oyuncuSerit: serit };
 })();

@@ -155,3 +155,13 @@ body[data-sec=F]{--c1:#ff5470;--c2:#ff8fa3;--cg:rgba(255,84,112,.4);--on:#fff}
   .fo-k:hover .fo-img img{transform:none}
   .fo-img.yuk::after{animation:none}
 }
+
+/* oyuncu kartı "Genel" sekmesindeki fotoğraf şeridi */
+.fo-grid.serit{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.serit .fo-alt{padding:8px 12px}
+.serit .fo-alt .av,.serit .fo-met b{display:none}
+.fo-sm{margin:0;color:var(--mute);font-size:.9rem}
+.fo-tumu{all:unset;box-sizing:border-box;cursor:pointer;display:inline-block;margin-top:14px;padding:9px 16px;border:1px solid var(--line2);
+  border-radius:10px;background:var(--glass);font-weight:700;font-size:.88rem;color:var(--c1);transition:border-color .15s,box-shadow .15s}
+.fo-tumu:hover{border-color:var(--c1);box-shadow:0 0 0 3px var(--cg)}
+.fo-tumu:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
