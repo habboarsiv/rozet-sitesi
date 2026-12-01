@@ -34,6 +34,25 @@
     i.src = src;
     return i;
   }
+  const svg = d => '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">' + d + "</svg>";
+  const EV = svg('<path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>');
+  // Adresi https'e çevirir (// ve http:// ile başlayanlar); geçersizse boş döner
+  const httpsYap = u => typeof u !== "string" || !u ? "" : u.indexOf("//") === 0 ? "https:" + u : u.indexOf("http://") === 0 ? "https://" + u.slice(7) : u.indexOf("https://") === 0 ? u : "";
+
+  // Oda görseli: Habbo odada birkaç görsel alanı verebilir. Sırayla denenir; hiçbiri açılmazsa bozuk görsel yerine ev simgesi çıkar.
+  function odaGorseli(o) {
+    const kaynaklar = [o.thumbnailUrl, o.imageUrl, o.thumbnail].map(httpsYap).filter((x, i, a) => x && a.indexOf(x) === i);
+    const kap = el("span", "oy-og");
+    function simge() { kap.textContent = ""; const b = el("span", "oy-bi"); b.innerHTML = EV; kap.append(b); }
+    if (!kaynaklar.length) { simge(); return kap; }
+    const im = new Image(); im.alt = ""; im.loading = "lazy"; im.decoding = "async"; im.referrerPolicy = "no-referrer";
+    let n = 0;
+    im.onerror = () => { n++; if (n < kaynaklar.length) im.src = kaynaklar[n]; else simge(); };
+    im.src = kaynaklar[0];
+    kap.append(im);
+    return kap;
+  }
+
   const bayrakSatiri = (otel, ad) => { const s = el("span", "oy-fl"); s.innerHTML = flag(otel); s.append(ad); return s; };
 
   /* ---------- liste: arama + sıralama + "Daha fazla göster" (sitenin diğer listeleri gibi) ---------- */
@@ -232,7 +251,7 @@
       kart: o => {
         const id = o.id != null ? o.id : null, k = el(id != null ? "a" : "div", "b oy-ng");
         if (id != null) { k.href = adres(c.otel) + "/room/" + encodeURIComponent(id); k.target = "_blank"; k.rel = "noopener noreferrer"; k.style.cursor = "pointer"; }
-        const t = el("div", "tile"); if (o.imageUrl) t.append(resim(o.imageUrl));
+        const t = el("div", "tile"); t.append(odaGorseli(o));
         const i = el("div", "info"); i.append(el("div", "nm", o.name || "Adsız oda"));
         const ch = el("div", "oy-cr");
         if (o.rating != null) ch.append(el("span", "oy-p ac", "★ " + o.rating));
