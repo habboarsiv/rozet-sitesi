@@ -284,16 +284,23 @@ dialog p{margin:0 20px 12px;color:var(--mute)}
   <section id="hs" hidden></section>
   <section id="os" hidden>
     <div class="os-bas"><h2>Oyuncu sorgula</h2><p>Habbo oyuncusunun rozetlerine, odalarına, gruplarına ve geçmişine bak.</p></div>
-    <div class="hs-kutu">
-      <select id="uh" aria-label="Otel"></select>
-      <input id="un" type="search" placeholder="Oyuncu adını yaz" aria-label="Oyuncu adı" autocomplete="off" spellcheck="false" autocapitalize="off">
-      <button class="more" id="ug" type="button">Sorgula</button>
-    </div>
-    <div class="os-ipucu">
-      <div><b>Rozetler</b><span>Sahip olduğu tüm rozetler, arşivdeki adlarıyla</span></div>
-      <div><b>Gruplar ve odalar</b><span>Üye olduğu gruplar, açtığı odalar</span></div>
-      <div><b>Başarımlar</b><span>Seviyeleri ve toplam puanı</span></div>
-      <div><b>Geçmiş</b><span>Kayıtlı ad, motto ve görünüş değişiklikleri</span></div>
+    <div class="os-duzen">
+      <div class="os-sol">
+        <div class="hs-kutu">
+          <select id="uh" aria-label="Otel"></select>
+          <input id="un" type="search" placeholder="Oyuncu adını yaz" aria-label="Oyuncu adı" autocomplete="off" spellcheck="false" autocapitalize="off">
+          <button class="more" id="ug" type="button">Sorgula</button>
+        </div>
+        <div class="oa" id="oa">
+          <div class="os-ipucu">
+            <div><b>Rozetler</b><span>Sahip olduğu tüm rozetler, arşivdeki adlarıyla</span></div>
+            <div><b>Gruplar ve odalar</b><span>Üye olduğu gruplar, açtığı odalar</span></div>
+            <div><b>Başarımlar</b><span>Seviyeleri ve toplam puanı</span></div>
+            <div><b>Geçmiş</b><span>Kayıtlı ad, motto ve görünüş değişiklikleri</span></div>
+          </div>
+        </div>
+      </div>
+      <aside class="op" id="op" aria-hidden="true"></aside>
     </div>
     <section class="usr" id="usr" aria-label="Oyuncu sorgu sonucu">
       <button class="usr-kapat" id="usrKapat" type="button" aria-label="Sonucu kapat">✕</button>
@@ -783,6 +790,10 @@ var GECMIS_API="https://habbo-gecmis.habboarsiv-api.workers.dev/";
   }
   $("ug").onclick=sorgula;
   $("un").addEventListener("keydown",function(e){if(e.key==="Enter")sorgula()});
+  // Sorgu sayfası: son sorgular, "Profilime bak" ve örnek görünüm (oyuncu-ui.js yüklüyse; yoksa yukarıdaki sade ipucu kartları kalır)
+  if(window.OYUNCU_UI&&OYUNCU_UI.ana)OYUNCU_UI.ana({kok:$("oa"),onizleme:$("op"),
+    hesap:function(){try{return typeof HESAP!=="undefined"?HESAP.oku():null}catch(e){return null}},
+    git:function(ad,otel){$("uh").value=otel;$("un").value=ad;sorgula()}});
 })();
 // ---- Promolar sekmesi ----
 (function(){
@@ -881,6 +892,14 @@ var GECMIS_API="https://habbo-gecmis.habboarsiv-api.workers.dev/";
   ["R","P","M","H","O","F"].forEach(function(x){$("m"+x).onclick=function(){modGit(x)}});
   var ilk={"#promolar":"P","#mobiler":"M","#haberler":"H","#oyuncular":"O","#fotolar":"F"}[location.hash];
   if(ilk)mod(ilk);
+  // Paylaşılan bağlantı (?oyuncu=Ad&otel=tr): Oyuncular sekmesini açıp oyuncuyu otomatik sorgular
+  try{
+    var qs=new URLSearchParams(location.search),qa=(qs.get("oyuncu")||"").trim().slice(0,30),qo=qs.get("otel")||"tr";
+    if(qa&&KULLANICI_SORGU&&HABBO_ADRES[qo]){
+      $("mO").click();$("uh").value=qo;$("un").value=qa;$("ug").click();
+      history.replaceState(null,"",location.pathname+"#oyuncular");   // adres çubuğunu sadeleştir (paylaşmak için "Bağlantıyı kopyala" var)
+    }
+  }catch(e){}
 })();
 go();
 </script>

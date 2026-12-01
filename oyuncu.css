@@ -160,3 +160,89 @@
   .oy-rk:hover,.oy-fr:hover{transform:none}
   .oy-sk .oy-b::after{animation:none}
 }
+
+/* ======================= sorgu sayfası (Oyuncular sekmesi, sonuç yokken) ======================= */
+.oy-kp{all:unset;box-sizing:border-box;cursor:pointer;color:var(--c1);font-size:.86rem;font-weight:700}
+.oy-kp:hover{text-decoration:underline}
+.oy-kp:focus-visible{outline:2px solid var(--c1);outline-offset:3px;border-radius:6px}
+
+/* form + sol sütun, sağda örnek görünüm */
+.os-duzen{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:28px;align-items:start}
+.os-sol{min-width:0;display:flex;flex-direction:column;gap:22px}
+.oa{display:flex;flex-direction:column;gap:20px;min-width:0}
+.oa:empty{display:none}
+
+/* Profilime bak */
+.oa-ust{display:flex;flex-wrap:wrap;gap:10px}
+.oa-ben{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:12px;padding:8px 20px 8px 8px;border-radius:16px;
+  border:1px solid color-mix(in srgb,var(--c1) 45%,transparent);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 20%,transparent),transparent 75%),var(--glass);
+  box-shadow:0 10px 26px -14px var(--cg);transition:transform .15s,box-shadow .15s}
+.oa-ben:hover{transform:translateY(-2px);box-shadow:0 16px 32px -14px var(--cg)}
+.oa-bm{display:flex;flex-direction:column;line-height:1.25}
+.oa-bm b{font:800 .98rem "Bricolage Grotesque",Manrope,system-ui,sans-serif}
+.oa-bm small{color:var(--mute);font-size:.78rem}
+
+/* son sorguladıkların */
+.oa-bas{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.oa-h{margin:0;display:flex;align-items:center;gap:9px;font:800 1rem "Bricolage Grotesque",Manrope,system-ui,sans-serif}
+.oa-h::before{content:"";width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 0 10px var(--c1)}
+.oa-tem{all:unset;cursor:pointer;color:var(--mute);font-size:.82rem;font-weight:700}
+.oa-tem:hover{color:var(--c1)}
+.oa-sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:10px}
+.oa-s{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:11px;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:14px;
+  background:var(--surface);box-shadow:var(--hi);transition:border-color .15s,transform .15s,box-shadow .15s}
+.oa-s:hover{border-color:var(--c1);transform:translateY(-2px);box-shadow:0 12px 26px -16px var(--cg)}
+.oa-av{flex:none;width:42px;height:42px;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:var(--tile);border:1px solid var(--line)}
+.oa-av img{max-width:100%;max-height:100%;image-rendering:pixelated}
+.oa-sm{display:flex;flex-direction:column;min-width:0}
+.oa-sm b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oa-sm small{display:flex;align-items:center;gap:5px;color:var(--mute);font-size:.74rem;white-space:nowrap}
+.oa-sm small svg{width:16px;height:11px;border-radius:2px;flex:none}
+.oa-ben:focus-visible,.oa-s:focus-visible,.oa-tem:focus-visible{outline:2px solid var(--c1);outline-offset:3px;border-radius:12px}
+
+/* ne alacağını anlatan kısa satırlar */
+.oa-ip{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 22px}
+.oa-i{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline;padding:7px 0}
+.oa-i i{width:8px;height:8px;border-radius:50%;background:var(--k);box-shadow:0 0 9px var(--k);transform:translateY(-1px)}
+.oa-i b{font-weight:700}
+.oa-i span{grid-column:2;color:var(--mute);font-size:.84rem;line-height:1.4}
+
+/* sağdaki örnek görünüm */
+.op{min-width:0}
+.op-k{position:relative;padding:18px 18px 16px;border:1px solid var(--line2);border-radius:20px;overflow:hidden;
+  background:
+    radial-gradient(110% 90% at 0% 0%,color-mix(in srgb,var(--c1) 20%,transparent),transparent 60%),
+    linear-gradient(180deg,rgba(255,255,255,.04),transparent 50%),var(--surface);
+  box-shadow:var(--hi),0 26px 60px -28px var(--cg);user-select:none}
+.op-et{position:absolute;right:14px;top:14px;padding:3px 10px;border-radius:99px;font-size:.68rem;font-weight:800;letter-spacing:.04em;color:var(--mute);
+  border:1px solid var(--line2);background:var(--glass)}
+.op-ust{display:flex;align-items:flex-end;gap:14px;padding-top:6px}
+.op-pt{flex:none;width:72px;height:96px;display:grid;place-items:end center;overflow:hidden;border-radius:16px;border:1px solid var(--line2);
+  background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--c1) 34%,transparent),transparent 68%),var(--tile)}
+.op-av{height:84px;width:auto;margin-bottom:5px;image-rendering:pixelated}
+.op-kim{display:flex;flex-direction:column;gap:4px;min-width:0;padding-bottom:6px}
+.op-ad{font:800 1.25rem/1.1 "Bricolage Grotesque",Manrope,system-ui,sans-serif;letter-spacing:-.02em}
+.op-mo{color:var(--mute);font-style:italic;font-size:.82rem}
+.op-sy{display:flex;flex-wrap:wrap;gap:4px 14px;margin:16px 0 14px;font-size:.78rem;color:var(--mute)}
+.op-sy b{margin-right:5px;font:800 1.05rem "Bricolage Grotesque",Manrope,system-ui,sans-serif;color:var(--ink)}
+.op-sek{display:flex;flex-wrap:wrap;gap:3px;width:max-content;max-width:100%;padding:3px;border:1px solid var(--line2);border-radius:13px;background:var(--glass)}
+.op-t{padding:5px 11px;border-radius:10px;font-size:.74rem;font-weight:700;color:var(--mute)}
+.op-t.on{color:var(--on);background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 6px 14px -6px var(--c1)}
+.op-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.op-m{display:flex;flex-direction:column;gap:6px;padding:9px;border:1px solid var(--line);border-radius:12px;background:var(--glass)}
+.op-m i{display:block;aspect-ratio:1;border-radius:9px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c1) 26%,transparent),transparent 70%),var(--tile)}
+.op-m u{display:block;height:6px;border-radius:4px;background:var(--line2);text-decoration:none}
+.op-m u+u{width:62%}
+.op-not{margin:14px 4px 0;color:var(--mute);font-size:.84rem;line-height:1.5}
+
+/* sonuç kutusu doluyken örnek görünüm ve ipuçları gizlenir; son sorgular kalır */
+#os.oy-dolu .op,#os.oy-dolu .oa-ip{display:none}
+#os.oy-dolu .os-duzen{grid-template-columns:minmax(0,760px)}
+#os.oy-dolu .os-sol{gap:16px}
+
+@media (max-width:1000px){
+  .os-duzen{grid-template-columns:minmax(0,1fr)}
+  .op{display:none}
+}
+@media (prefers-reduced-motion:reduce){.oa-ben,.oa-s{transition:none}.oa-ben:hover,.oa-s:hover{transform:none}}

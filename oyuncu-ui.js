@@ -114,7 +114,13 @@
     if (typeof k.online === "boolean") ust.append(el("span", "oy-durum" + (k.online ? " on" : ""), k.online ? "Çevrimiçi" : "Çevrimdışı"));
     const ln = el("a", "oy-link", "Habbo'da aç ↗"); ln.target = "_blank"; ln.rel = "noopener noreferrer";
     ln.href = adres(otel) + "/profile/" + encodeURIComponent(u.name);
-    ust.append(ln);
+    const kp = el("button", "oy-link oy-kp", "Bağlantıyı kopyala"); kp.type = "button";
+    kp.title = "Bu oyuncunun sorgusunu paylaşmak için bağlantıyı kopyala";
+    kp.onclick = () => kopyala(paylasUrl(u.name, otel)).then(ok => {
+      kp.textContent = ok ? "Kopyalandı ✓" : "Kopyalanamadı";
+      setTimeout(() => { kp.textContent = "Bağlantıyı kopyala"; }, 1800);
+    });
+    ust.append(ln, kp);
     hb.append(ust);
     if (u.motto) hb.append(el("p", "oy-motto", u.motto));
 
@@ -347,6 +353,8 @@
   };
 
   function ciz(c) {
+    sonEkle(c.u.name, c.otel, c.u.figureString);
+    if (anaBaglam) anaCiz();   // "Son sorguladıkların" listesini tazele
     const kok = c.kok; kok.textContent = "";
     const root = el("div", "oy"), u = c.u, k = (c.p && c.p.user) || u;
     const arkadaslar = c.p ? c.liste(c.p.friends, "friends") : [];
@@ -396,6 +404,127 @@
     sekme("n");
   }
 
+  /* ---------- sorgu sayfası: bağlantı paylaşma, son sorgular, "Profilime bak", örnek görünüm ---------- */
+  // Paylaşılabilir bağlantı: açılınca Oyuncular sekmesi gelir ve oyuncu otomatik sorgulanır (index.html okur)
+  function paylasUrl(ad, otel) {
+    return location.origin + location.pathname.replace(/index\.html$/, "") + "?oyuncu=" + encodeURIComponent(ad) + "&otel=" + encodeURIComponent(otel) + "#oyuncular";
+  }
+  function yedekKopya(m) {
+    try {
+      const t = el("textarea"); t.value = m; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.append(t); t.select();
+      const ok = document.execCommand("copy"); t.remove();
+      return !!ok;
+    } catch { return false; }
+  }
+  function kopyala(m) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(m).then(() => true, () => yedekKopya(m));
+    return Promise.resolve(yedekKopya(m));
+  }
+
+  // Son sorgular yalnızca bu tarayıcıda (localStorage) tutulur, sunucuya gönderilmez
+  const SON_ANAHTAR = "oyuncu_son", SON_EN_COK = 8;
+  function sonOku() {
+    try {
+      const v = JSON.parse(localStorage.getItem(SON_ANAHTAR));
+      return Array.isArray(v) ? v.filter(x => x && typeof x.a === "string" && x.a && typeof x.o === "string" && adres(x.o)) : [];
+    } catch { return []; }
+  }
+  function sonYaz(l) { try { localStorage.setItem(SON_ANAHTAR, JSON.stringify(l)); } catch { /* depolama kapalı */ } }
+  function sonEkle(ad, otel, figur) {
+    if (!ad || !adres(otel)) return;
+    const k = kucuk(ad) + "|" + otel;
+    const l = sonOku().filter(x => kucuk(x.a) + "|" + x.o !== k);
+    l.unshift({ a: ad, o: otel, f: typeof figur === "string" ? figur : "", t: Date.now() });
+    sonYaz(l.slice(0, SON_EN_COK));
+  }
+  function once(ms) {
+    try {
+      const s = Math.round((ms - Date.now()) / 1000), a = Math.abs(s), rf = new Intl.RelativeTimeFormat("tr", { numeric: "auto" });
+      if (a < 60) return "az önce";
+      if (a < 3600) return rf.format(Math.round(s / 60), "minute");
+      if (a < 86400) return rf.format(Math.round(s / 3600), "hour");
+      return rf.format(Math.round(s / 86400), "day");
+    } catch { return ""; }
+  }
+
+  let anaBaglam = null;
+  const IPUCLARI = [["Rozetler", "Sahip olduğu tüm rozetler, arşivdeki adlarıyla", "#4d7cff"], ["Fotoğraflar", "Yayınladığı tüm fotoğraflar, beğenenleriyle", "#ff5470"],
+    ["Arkadaşlar, gruplar, odalar", "Üye olduğu gruplar, açtığı odalar, arkadaş listesi", "#c456ff"], ["Başarımlar", "Seviyeleri ve toplam puanı", "#e8b100"], ["Geçmiş", "Kayıtlı ad, motto ve görünüş değişiklikleri", "#20d6a0"]];
+
+  function anaCiz() {
+    const c = anaBaglam, kok = c.kok;
+    kok.textContent = "";
+    const h = c.hesap(), ust = el("div", "oa-ust");
+    if (h && h.ad && adres(h.otel)) {
+      const b = el("button", "oa-ben"); b.type = "button"; b.title = "Kendi kartını aç";
+      const av = el("span", "oa-av"); av.append(resim(avatarUrl(h.otel, "", h.ad, false, "m")));
+      const m = el("span", "oa-bm"); m.append(el("b", "", "Profilime bak"), el("small", "", h.ad + " · " + NAMES[h.otel]));
+      b.append(av, m); b.onclick = () => c.git(h.ad, h.otel);
+      ust.append(b);
+    }
+    if (ust.children.length) kok.append(ust);
+
+    const l = sonOku();
+    if (l.length) {
+      const bl = el("section", "oa-bl"), bas = el("div", "oa-bas");
+      const tem = el("button", "oa-tem", "Temizle"); tem.type = "button";
+      tem.onclick = () => { sonYaz([]); anaCiz(); };
+      bas.append(el("h4", "oa-h", "Son sorguladıkların"), tem);
+      const g = el("div", "oa-sg");
+      l.forEach(x => {
+        const b = el("button", "oa-s"); b.type = "button"; b.title = x.a + " (" + NAMES[x.o] + ") sorgula";
+        const av = el("span", "oa-av"); av.append(resim(avatarUrl(x.o, x.f, x.a, false, "m")));
+        const m = el("span", "oa-sm"); m.append(el("b", "", x.a));
+        const k = el("small"); k.innerHTML = flag(x.o); k.append(NAMES[x.o] + (x.t ? " · " + once(x.t) : "")); m.append(k);
+        b.append(av, m); b.onclick = () => c.git(x.a, x.o);
+        g.append(b);
+      });
+      bl.append(bas, g); kok.append(bl);
+    }
+
+    const ip = el("div", "oa-ip");
+    IPUCLARI.forEach(x => {
+      const r = el("div", "oa-i"); r.style.setProperty("--k", x[2]);
+      r.append(el("i"), el("b", "", x[0]), el("span", "", x[1])); ip.append(r);
+    });
+    kok.append(ip);
+  }
+
+  // Sağdaki örnek görünüm: gerçek bir oyuncu değil, kartın nasıl göründüğünü anlatan örnek
+  const ORNEK_FIGUR = "hd-180-1.ch-210-66.lg-270-82.sh-290-80.hr-100-61";
+  function onizleme(kok) {
+    kok.textContent = "";
+    const k = el("div", "op-k");
+    k.append(el("span", "op-et", "Örnek görünüm"));
+    const ust = el("div", "op-ust"), pt = el("div", "op-pt");
+    const im = new Image(); im.alt = ""; im.className = "op-av"; im.onerror = () => { im.remove(); };
+    im.src = avatarUrl("tr", ORNEK_FIGUR, "", true, "m"); pt.append(im);
+    const kim = el("div", "op-kim"); kim.append(el("b", "op-ad", "Oyuncu adı"), el("span", "op-mo", "“Motto burada görünür”"));
+    ust.append(pt, kim);
+    const sy = el("div", "op-sy");
+    [["697", "rozet"], ["143", "arkadaş"], ["107", "grup"], ["54", "oda"]].forEach(x => { const s = el("span"); s.append(el("b", "", x[0]), x[1]); sy.append(s); });
+    const sek = el("div", "op-sek");
+    ["Genel", "Rozetler", "Geçmiş", "Fotoğraflar"].forEach((a, i) => sek.append(el("span", "op-t" + (i ? "" : " on"), a)));
+    const g = el("div", "op-g");
+    for (let i = 0; i < 3; i++) { const m = el("span", "op-m"); m.append(el("i"), el("u"), el("u")); g.append(m); }
+    k.append(ust, sy, sek, g);
+    kok.append(k, el("p", "op-not", "Bir oyuncu adı yaz; rozetlerini, fotoğraflarını, arkadaşlarını, gruplarını, odalarını, başarımlarını ve kayıtlı geçmişini tek kartta gör."));
+  }
+
+  // c: { kok (#oa), onizleme (#op), hesap(), git(ad, otel) }
+  function ana(c) {
+    anaBaglam = c;
+    anaCiz();
+    if (c.onizleme) onizleme(c.onizleme);
+    // sonuç kutusu doluyken örnek görünüm ve ipuçları gizlenir (kutuyu kapatan kod #ud'yi boşaltır)
+    const os = document.getElementById("os"), ud = document.getElementById("ud");
+    if (os && ud && typeof MutationObserver !== "undefined") {
+      const ayarla = () => os.classList.toggle("oy-dolu", ud.childNodes.length > 0);
+      new MutationObserver(ayarla).observe(ud, { childList: true }); ayarla();
+    }
+  }
+
   // Sorgu sürerken gösterilen iskelet
   function yukleniyor(kok) {
     kok.textContent = "";
@@ -407,5 +536,5 @@
     kok.append(root);
   }
 
-  window.OYUNCU_UI = { ciz, yukleniyor };
+  window.OYUNCU_UI = { ciz, yukleniyor, ana };
 })();
