@@ -6,11 +6,11 @@ body.gm-kilit{overflow:hidden}
 
 /* üst çubuk */
 .sh{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--line2)}
-.sh-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;min-height:64px}
+.sh-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px;min-height:64px}
 .sh-logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:800 1.15rem "Bricolage Grotesque",Manrope,sans-serif;letter-spacing:-.03em}
 .logo{width:30px;height:30px;flex:none;filter:drop-shadow(0 4px 10px var(--cg))}
-.sh-nav{display:flex;gap:4px;margin-left:6px}
-.sh-nav a{padding:8px 14px;border-radius:10px;color:var(--mute);text-decoration:none;font-weight:700;font-size:.92rem;transition:color .15s,background .15s}
+.sh-nav{display:flex;gap:2px}
+.sh-nav a{padding:8px 10px;border-radius:10px;color:var(--mute);text-decoration:none;font-weight:700;font-size:.9rem;transition:color .15s,background .15s}
 .sh-nav a:hover{color:var(--ink);background:var(--glass)}
 .sh-nav a.on{color:var(--ink);background:color-mix(in srgb,var(--c1) 18%,transparent);box-shadow:inset 0 -2px 0 var(--c1)}
 .sh-user{margin-left:auto;display:flex;gap:8px;align-items:center}
@@ -151,6 +151,12 @@ body.gm-kilit{overflow:hidden}
 .hm-misafir .gm-satir{justify-content:center}.hm-misafir .gm-btn{flex:0 1 160px}
 
 @media (max-width:1020px){.hm-hero{grid-template-columns:auto minmax(0,1fr)}.hm-hero .hm-panel{grid-column:1/-1}}
+/* Bölüm menüsü olan sayfalarda (haber, profil...) 6 bağlantı + arama + profil tek satıra sığmayınca menü ikinci satıra iner;
+   arama kutusu daralmaz ve yatay taşma olmaz */
+@media (max-width:1180px){
+  .sh-in{flex-wrap:wrap;row-gap:8px}
+  .sh-nav{order:3;width:100%;overflow-x:auto;padding-bottom:2px}
+}
 @media (max-width:760px){
   .sh-in{padding:8px 12px;gap:10px;flex-wrap:wrap;min-height:56px}
   .sh-nav{order:3;width:100%;margin:0;overflow-x:auto;padding-bottom:2px}
@@ -275,7 +281,7 @@ body.gm-kilit{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.ark-btn{transition:none}}
 .hm-hizli .hm-kart+.hm-kart{margin-top:14px}
 /* üye arama (üst çubuk) */
-.sh-ara-kap{position:relative;flex:0 1 300px;min-width:0;margin-left:auto}
+.sh-ara-kap{position:relative;flex:0 1 300px;min-width:170px;margin-left:auto}
 .sh-ara-kap+.sh-user{margin-left:0}
 .sh-ara-kutu{display:flex;align-items:center;gap:9px;height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--glass);color:var(--mute);cursor:text;transition:border-color .2s,box-shadow .2s}
 .sh-ara-kutu:hover{border-color:color-mix(in srgb,var(--c1) 55%,var(--line2))}
