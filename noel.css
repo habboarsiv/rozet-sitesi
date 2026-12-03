@@ -1,0 +1,111 @@
+/* Habbo Arşiv - NOEL TEMASI
+   Hepsi html.noel altında olduğundan tema kapalıyken (sol alttaki 🎄 düğmesi) site eski haline döner.
+   Tamamen kaldırmak için index.html'den noel.css ve noel.js satırlarını sil.
+   Bu dosya tema.css, site.css, hero.css, foto.css, oyuncu.css'ten SONRA yüklenmelidir. */
+
+/* ================= 1) PALET: gece yeşili + Noel kırmızısı + altın ================= */
+html.noel{color-scheme:dark;--bg:#07120d;--surface:#0e1f17;--surface2:#13291f;--line:#1f3d2d;--line2:#2f5c43;
+  --ink:#fff7ec;--mute:#a9c7b3;--tile:#0a1812;--glass:rgba(255,255,255,.05);--red:#ff5a5f}
+html.noel body{--c1:#e63946;--c2:#ff8f70;--cg:rgba(230,57,70,.45);--on:#fff;
+  background:radial-gradient(1100px 560px at 88% -8%,color-mix(in srgb,var(--c1) 22%,transparent),transparent 62%),radial-gradient(800px 480px at -8% 38%,rgba(47,191,113,.13),transparent 62%),var(--bg)!important;background-repeat:no-repeat!important}
+html.noel body[data-sec=R]{--c1:#e63946;--c2:#ff8f70;--cg:rgba(230,57,70,.45);--on:#fff}
+html.noel body[data-sec=H]{--c1:#2fbf71;--c2:#9be564;--cg:rgba(47,191,113,.42);--on:#03210f}
+html.noel body[data-sec=P]{--c1:#ff4f87;--c2:#ffa0bd;--cg:rgba(255,79,135,.42);--on:#fff}
+html.noel body[data-sec=M]{--c1:#ffc23d;--c2:#ff9a2e;--cg:rgba(255,190,60,.42);--on:#2a1500}
+html.noel body[data-sec=O]{--c1:#3fc1d9;--c2:#a5ecf5;--cg:rgba(63,193,217,.4);--on:#03232a}
+html.noel body[data-sec=F]{--c1:#9fb7d6;--c2:#e6eefb;--cg:rgba(159,183,214,.4);--on:#0a1630}
+html.noel body[data-sec=A]{--c1:#e0a82e;--c2:#ffe08a;--cg:rgba(224,168,46,.42);--on:#2a1a00}
+html.noel #mR{--t1:#e63946;--t2:#ff8f70;--to:#fff}
+html.noel #mH{--t1:#2fbf71;--t2:#9be564;--to:#03210f}
+html.noel #mP{--t1:#ff4f87;--t2:#ffa0bd;--to:#fff}
+html.noel #mM{--t1:#ffc23d;--t2:#ff9a2e;--to:#2a1500}
+html.noel #mO{--t1:#3fc1d9;--t2:#a5ecf5;--to:#03232a}
+html.noel #mF{--t1:#9fb7d6;--t2:#e6eefb;--to:#0a1630}
+html.noel ::selection{background:#e63946;color:#fff}
+html.noel .modes{border-color:color-mix(in srgb,#ffd25e 35%,var(--line2))}
+html.noel .sh{border-bottom-color:color-mix(in srgb,#ffd25e 30%,var(--line2))}
+
+/* ================= 2) ÜST ALAN (hero) ================= */
+html.noel .hero{background:radial-gradient(520px 220px at 10% 0,rgba(47,191,113,.22),transparent 70%),radial-gradient(560px 240px at 92% 8%,rgba(230,57,70,.24),transparent 70%),linear-gradient(180deg,color-mix(in srgb,var(--c1) 8%,var(--surface)),var(--bg))}
+/* zemin deseni: soluk kar tanesi karoları */
+html.noel .hero::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='rgba(255,247,236,0.13)' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M28 17V39M18.5 22.5 37.5 33.5M18.5 33.5 37.5 22.5'/%3E%3C/svg%3E") 0 0/56px 56px repeat}
+/* alt çizgi: şeker kamışı şeridi */
+html.noel .hero::after{height:4px;bottom:-2px;opacity:.95;background:repeating-linear-gradient(135deg,#e63946 0 9px,#fff7ec 9px 18px,#2fbf71 18px 27px);box-shadow:0 0 16px 1px rgba(255,200,90,.35)}
+/* "Arşiv" yazısı altın-kırmızı parıltılı */
+html.noel .hero h1 .vurgu{background:linear-gradient(100deg,#ffd25e,#ff6b6b 45%,#ffd25e 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:nlParilti 6s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(255,120,90,.35))}
+@keyframes nlParilti{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+html.noel .hero-stat b{color:#ffd77a}
+html.noel .hero-stat{border-top-color:color-mix(in srgb,#ffd25e 22%,var(--line2))}
+html.noel .mq-t:hover{border-color:#ffd25e}
+html.noel .hc[aria-pressed="true"]{background:color-mix(in srgb,#2fbf71 26%,transparent);border-color:#2fbf71}
+
+/* süzülen yıldızlar (JS ekler) */
+.nl-star{display:none}
+html.noel .nl-star{display:block;position:absolute;z-index:0;left:var(--x);top:var(--y);width:var(--s);height:var(--s);pointer-events:none;background:var(--c);opacity:0;
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:nlYildiz var(--t) ease-in-out infinite;animation-delay:var(--d)}
+@keyframes nlYildiz{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:.95;transform:scale(1.15) rotate(45deg)}}
+
+/* ================= 3) IŞIK ZİNCİRİ (üst çubuğun altında asılı) ================= */
+.nl-garland{display:none}
+html.noel .nl-garland{display:block;position:absolute;left:0;right:0;top:100%;height:26px;z-index:2;pointer-events:none;overflow:hidden;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='14'%3E%3Cpath d='M0 1Q28 15 56 1' fill='none' stroke='%23123d27' stroke-width='2.2'/%3E%3C/svg%3E") 0 0/56px 14px repeat-x}
+.nl-b{position:absolute;top:8px;width:9px;height:14px;margin-left:-4.5px;border-radius:50% 50% 45% 45%/38% 38% 62% 62%;background:var(--bc);
+  box-shadow:0 0 10px 2px var(--bc);animation:nlTwk 1.9s ease-in-out infinite;animation-delay:var(--d)}
+.nl-b::before{content:"";position:absolute;left:50%;top:-4px;width:5px;height:5px;margin-left:-2.5px;border-radius:1px;background:#16281f}
+@keyframes nlTwk{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.35;filter:brightness(.7)}}
+
+/* ================= 4) NOEL BABA ŞAPKASI + HEDİYE KURDELESİ (logo) ================= */
+html.noel .sh-logo,html.noel .ft-logo{position:relative}
+.nl-hat,.nl-rib{display:none}
+html.noel .nl-rib{display:inline}
+html.noel .nl-hat{display:block;position:absolute;left:-7px;top:-12px;width:26px;pointer-events:none;transform:rotate(-17deg);transform-origin:50% 100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));z-index:2}
+html.noel .ft-logo .nl-hat{left:-8px;top:-15px;width:32px}
+.nl-hat svg{display:block;width:100%;height:auto}
+html.noel .sh-logo:hover .nl-hat{animation:nlSapka .6s ease-in-out}
+@keyframes nlSapka{0%,100%{transform:rotate(-17deg)}30%{transform:rotate(-26deg) translateY(-2px)}65%{transform:rotate(-10deg)}}
+
+/* ================= 5) KARTLAR: karla kaplı, altın parıltılı ================= */
+html.noel main .out.grid .b,html.noel .mb-k{position:relative}
+html.noel main .out.grid .b::before,html.noel .mb-k::before{content:"";position:absolute;left:10px;right:10px;top:-5px;height:12px;z-index:3;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='12'%3E%3Cpath d='M0 0H34V4C31 4 30 10 26 10C22 10 22 6 18 6C14 6 13 11 9 11C4 11 4 4 0 4Z' fill='%23f4f9ff'/%3E%3C/svg%3E") 0 0/34px 12px repeat-x;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.4));-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+html.noel main .out.grid .b:hover,html.noel .mb-k:hover,html.noel #ps .b:hover,html.noel .hb-kart:hover{border-color:#ffd25e;box-shadow:var(--hi),0 18px 40px -14px rgba(255,200,80,.38)}
+html.noel .tile{box-shadow:inset 0 0 0 1px rgba(255,247,236,.05),inset 0 -14px 24px -16px rgba(255,255,255,.12)}
+html.noel .opt[aria-pressed="true"]{box-shadow:inset 3px 0 0 #ffd25e}
+
+/* "YENİ" etiketi: kayan şeker kamışı */
+html.noel .nw{background:repeating-linear-gradient(135deg,#d90429 0 5px,#fff7ec 5px 10px) 0 0/28.28px 28.28px;color:#fff;letter-spacing:.07em;
+  text-shadow:0 1px 2px #5a0011,0 0 4px #5a0011,0 0 4px #5a0011;box-shadow:0 0 0 1px rgba(255,255,255,.5),0 6px 14px -4px #d90429;animation:nlSeker 1.6s linear infinite}
+@keyframes nlSeker{to{background-position:28.28px 0}}
+
+/* ================= 6) ALT BÖLÜM: kar yığını ve çam ormanı ================= */
+html.noel .ft{overflow:visible;background:radial-gradient(700px 220px at 50% 0,rgba(47,191,113,.14),transparent 70%),linear-gradient(180deg,transparent,rgba(230,57,70,.07))}
+html.noel .ft::before{height:22px;top:-21px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='22'%3E%3Cpath d='M0 22V12C20 2 40 2 60 12S100 22 120 12V22Z' fill='%23eef6ff'/%3E%3C/svg%3E") 0 0/120px 22px repeat-x;box-shadow:none;opacity:.95}
+html.noel .ft::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;pointer-events:none;opacity:.42;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='56'%3E%3Cg fill='%230f4a2b'%3E%3Cpath d='M22 4 32 20H12ZM22 14 35 34H9ZM22 26 38 50H6Z'/%3E%3Cpath d='M62 22 69 33H55ZM62 29 72 43H52ZM62 37 74 52H50Z'/%3E%3C/g%3E%3Cg fill='%235a3518'%3E%3Crect x='20' y='50' width='4' height='6'/%3E%3Crect x='60' y='52' width='3' height='4'/%3E%3C/g%3E%3Cpath d='M22 4 26 10H18ZM62 22 65 27H59Z' fill='%23fff'/%3E%3C/svg%3E") 0 100%/80px 56px repeat-x}
+html.noel .ft-in{position:relative;z-index:1;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+html.noel .ft-lk a::before{background:linear-gradient(135deg,#e63946,#ffd25e)}
+html.noel .ft-lk a:hover::before{box-shadow:0 0 10px rgba(255,210,94,.85)}
+
+/* ================= 7) FARE İZİ: parıltı ve kar tanecikleri ================= */
+.nl-sp{position:fixed;z-index:9999;pointer-events:none;font:700 14px/1 system-ui,sans-serif;color:var(--c,#ffd25e);text-shadow:0 0 8px var(--c,#ffd25e);
+  transform:translate(-50%,-50%);animation:nlSp .95s ease-out forwards;will-change:transform,opacity}
+@keyframes nlSp{from{opacity:1;transform:translate(-50%,-50%) scale(1)}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r)) scale(.3)}}
+
+/* ================= 8) SOL ALT DÜĞMELER (tema aç/kapat, parıltı aç/kapat) ================= */
+.nl-bar{position:fixed;left:66px;bottom:13px;z-index:70;display:flex;gap:8px}
+.nl-bar button{all:unset;box-sizing:border-box;width:42px;height:42px;display:grid;place-items:center;cursor:pointer;border-radius:50%;
+  border:1px solid var(--line2,#2f5c43);background:color-mix(in srgb,var(--surface,#0e1f17) 88%,transparent);backdrop-filter:blur(8px);font-size:1.15rem;line-height:1;
+  box-shadow:0 8px 20px -8px rgba(0,0,0,.7);transition:transform .15s,border-color .15s,opacity .15s}
+.nl-bar button:hover{transform:translateY(-2px);border-color:#ffd25e}
+.nl-bar button:focus-visible{outline:2px solid #ffd25e;outline-offset:2px}
+.nl-bar button[aria-pressed="false"]{opacity:.55;filter:grayscale(.7)}
+.nl-bar .nl-iz{display:none}
+html.noel .nl-bar .nl-iz{display:grid}
+
+/* ================= hareketi azalt ================= */
+@media (prefers-reduced-motion:reduce){
+  html.noel .nl-b,html.noel .nl-star,html.noel .nw,html.noel .hero h1 .vurgu,html.noel .sh-logo:hover .nl-hat{animation:none}
+  html.noel .nl-b{opacity:.9}.nl-sp{display:none}
+}
+@media (max-width:560px){html.noel .nl-star:nth-child(n+8){display:none}.nl-bar{left:62px}}
