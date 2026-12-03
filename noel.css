@@ -47,8 +47,10 @@ html.noel .nl-star{display:block;position:absolute;z-index:0;left:var(--x);top:v
 
 /* ================= 3) IŞIK ZİNCİRİ (üst çubuğun altında asılı) ================= */
 .nl-garland{display:none}
-html.noel .nl-garland{display:block;position:absolute;left:0;right:0;top:100%;height:26px;z-index:2;pointer-events:none;overflow:hidden;
+html.noel .nl-garland{display:block;position:absolute;left:0;right:0;top:100%;height:26px;z-index:0;pointer-events:none;overflow:hidden;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='14'%3E%3Cpath d='M0 1Q28 15 56 1' fill='none' stroke='%23123d27' stroke-width='2.2'/%3E%3C/svg%3E") 0 0/56px 14px repeat-x}
+/* üst çubuk içeriği (profil menüsü, üye arama paneli) ışıkların üstünde açılsın */
+html.noel .sh-in{position:relative;z-index:1}
 .nl-b{position:absolute;top:8px;width:9px;height:14px;margin-left:-4.5px;border-radius:50% 50% 45% 45%/38% 38% 62% 62%;background:var(--bc);
   box-shadow:0 0 10px 2px var(--bc);animation:nlTwk 1.9s ease-in-out infinite;animation-delay:var(--d)}
 .nl-b::before{content:"";position:absolute;left:50%;top:-4px;width:5px;height:5px;margin-left:-2.5px;border-radius:1px;background:#16281f}
@@ -109,3 +111,9 @@ html.noel .nl-bar .nl-iz{display:grid}
   html.noel .nl-b{opacity:.9}.nl-sp{display:none}
 }
 @media (max-width:560px){html.noel .nl-star:nth-child(n+8){display:none}.nl-bar{left:62px}}
+
+/* ================= 9) DİĞER SAYFALAR: hesap, profil, haber, 404 ================= */
+html.noel .rol-yonetici{background:linear-gradient(135deg,#e63946,#ff8f70);border-color:#ffb8a3;box-shadow:0 4px 14px -4px #e63946}
+html.noel .nf::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='rgba(255,247,236,0.13)' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M28 17V39M18.5 22.5 37.5 33.5M18.5 33.5 37.5 22.5'/%3E%3C/svg%3E") 0 0/56px 56px repeat}
+html.noel .nf-n{background:linear-gradient(100deg,#ffd25e,#ff6b6b 50%,#ffd25e);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:nlParilti 6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){html.noel .nf-n{animation:none}}
