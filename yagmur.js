@@ -6,8 +6,8 @@
   'use strict';
 
   const CONFIG = {
-    // Logonun CSS seçicisi. Gerekirse kendi sitene göre değiştir.
-    selector: '.logo, .site-logo, .brand, .navbar-brand, header a[href="/"], header a[href="index.html"], header a[href="./"]',
+    // Üst bar logosu (.sh-logo) ve alt bilgi logosu (.ft-logo). Header JS ile sonradan eklense bile çalışsın diye delegasyon kullanılıyor.
+    selector: '.sh-logo, .ft-logo',
     clicksNeeded: 5,
     clickWindowMs: 2500,
     rainDurationMs: 14000,
@@ -181,6 +181,7 @@
     if (raining) return;
     raining = true;
     ending = false;
+    document.documentElement.classList.add('yagmur-aktif');
     canvas = document.createElement('canvas');
     canvas.setAttribute('aria-hidden', 'true');
     Object.assign(canvas.style, {
@@ -216,6 +217,7 @@
     canvas.remove();
     raining = false;
     ending = false;
+    document.documentElement.classList.remove('yagmur-aktif');
   }
 
   let last = 0, endStart = 0;
@@ -301,16 +303,17 @@
   let clicks = 0, timer = null;
 
   function shake(el, n) {
-    const a = 1 + n * 0.8;
-    if (el.animate) {
-      el.animate(
+    const target = el.querySelector('.logo') || el;
+    const a = 1 + n * 0.9;
+    if (target.animate) {
+      target.animate(
         [
-          { transform: 'translate(0,0) rotate(0)' },
-          { transform: `translate(${-a}px, 0) rotate(${-a}deg)` },
-          { transform: `translate(${a}px, 0) rotate(${a}deg)` },
-          { transform: 'translate(0,0) rotate(0)' },
+          { transform: 'translate(0,0) rotate(0) scale(1)' },
+          { transform: `translate(${-a}px, 0) rotate(${-a * 2}deg) scale(${1 + n * 0.04})` },
+          { transform: `translate(${a}px, 0) rotate(${a * 2}deg) scale(${1 + n * 0.04})` },
+          { transform: 'translate(0,0) rotate(0) scale(1)' },
         ],
-        { duration: 220, easing: 'ease-out' }
+        { duration: 240, easing: 'ease-out' }
       );
     }
   }
@@ -323,7 +326,8 @@
   }
 
   function onLogoClick(e) {
-    const el = e.currentTarget;
+    const el = e.target.closest(CONFIG.selector);
+    if (!el) return;
     const link = el.closest('a');
     // Zaten ana sayfadaysak linke tıklamak sayfayı yenilemesin
     if (samePage(link)) e.preventDefault();
@@ -343,9 +347,11 @@
   }
 
   function init() {
-    const els = document.querySelectorAll(CONFIG.selector);
-    if (!els.length) return console.warn('[yagmur] logo bulunamadı, CONFIG.selector değerini kontrol et.');
-    els.forEach(el => el.addEventListener('click', onLogoClick));
+    // Logo sonradan DOM'a eklense de çalışsın diye delegasyon
+    document.addEventListener('click', onLogoClick);
+    const st = document.createElement('style');
+    st.textContent = '.yagmur-aktif .sh-logo .logo{filter:drop-shadow(0 0 10px var(--c2, #6fb0ff))}';
+    document.head.appendChild(st);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
