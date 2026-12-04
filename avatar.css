@@ -1,0 +1,33 @@
+/* Habbo Arşiv - Avatar sekmesi. Kaldırmak için index.html'deki avatar.css satırını sil. */
+body[data-sec=A]{--c1:#ff5fa2;--c2:#ffb457;--cg:rgba(255,95,162,.4);--on:#2a0a18}
+@media (prefers-color-scheme:light){body[data-sec=A]{--c1:#e0307f;--c2:#f08c00;--on:#fff}}
+.av-duzen{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+.av-sol,.av-sag{background:linear-gradient(180deg,rgba(255,255,255,.045),transparent 42%),var(--surface);border:1px solid var(--line2);border-radius:18px;box-shadow:var(--hi),var(--shadow);padding:16px}
+.av-sag{position:sticky;top:16px;display:flex;flex-direction:column;gap:12px;align-items:center;border-top:3px solid var(--c1)}
+.av-bas h2{margin:0 0 4px}.av-bas p{margin:0 0 14px;color:var(--mute)}
+.av-sek{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.av-sek button{all:unset;box-sizing:border-box;cursor:pointer;white-space:nowrap;padding:7px 12px;border-radius:999px;font-weight:700;font-size:.85rem;color:var(--mute)}
+.av-sek button:hover{color:var(--ink)}
+.av-sek button[aria-pressed=true]{background:color-mix(in srgb,var(--c1) 18%,transparent);color:var(--c1)}
+.av-ara{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.av-ara select,.av-ara input{width:auto;padding:8px 10px}.av-ara input{flex:1;min-width:150px}
+.av-izg{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;max-height:460px;overflow:auto;padding:2px}
+.av-k{position:relative;aspect-ratio:1;display:grid;place-items:center;background:var(--tile);border:1px solid var(--line);border-radius:10px;cursor:pointer;padding:0;overflow:hidden}
+.av-k:hover{border-color:var(--c1)}.av-k[aria-pressed=true]{border-color:var(--c1);box-shadow:0 0 0 2px var(--cg)}
+.av-k img{image-rendering:pixelated;max-width:100%;max-height:100%}
+.av-k i{position:absolute;top:3px;left:3px;font:800 .55rem/1 system-ui;font-style:normal;padding:2px 4px;border-radius:5px;background:#ffb21f;color:#2a1500}
+.av-k i.n{background:linear-gradient(135deg,#7a5cff,#ff5fa2);color:#fff}.av-k i.v{background:#20d6a0;color:#03211a}
+.av-bos{display:grid;place-items:center;color:var(--mute);font-size:.8rem}
+.av-ren{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.av-ren button{width:22px;height:22px;border-radius:6px;border:2px solid var(--line2);cursor:pointer;padding:0;position:relative}
+.av-ren button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--c1)}
+.av-ren button.h::after{content:"";position:absolute;right:-1px;top:-1px;width:7px;height:7px;border-radius:50%;background:#ffb21f;border:1px solid #000}
+.av-onz{width:200px;height:260px;display:grid;place-items:center;background:radial-gradient(circle at 50% 70%,color-mix(in srgb,var(--c1) 22%,transparent),transparent 65%),var(--tile);border-radius:14px}
+.av-onz img{image-rendering:pixelated;max-height:240px}
+.av-btn{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%}
+.av-btn .btn,.av-btn button{padding:8px 14px;cursor:pointer;font-size:.85rem}
+.av-yon{display:flex;gap:8px;align-items:center}.av-yon button{width:38px;height:34px;cursor:pointer;border-radius:10px;border:1px solid var(--line2);background:var(--surface2);color:var(--ink);font-size:1.1rem}
+.av-sag select,.av-sag input{width:100%;padding:8px 10px}
+.av-kod{font:.72rem ui-monospace,Consolas,monospace;word-break:break-all;color:var(--mute);width:100%;text-align:center}
+.av-msg{font-size:.82rem;color:var(--mute);min-height:1.2em;text-align:center}
+@media (max-width:860px){.av-duzen{grid-template-columns:1fr}.av-sag{position:static}.av-izg{max-height:340px}}

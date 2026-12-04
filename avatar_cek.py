@@ -1,0 +1,49 @@
+# Habbo Arşiv - avatar verisi: Habbo'nun figuredata (+figuremap) dosyasını sade bir JS dosyasına çevirir.
+# Çıktı: avatar_veri.js  ->  var AVATAR_DATA = {...}
+import json, sys, datetime, urllib.request
+import xml.etree.ElementTree as ET
+
+KOKLER = ["https://www.habbo.com", "https://www.habbo.com.tr"]
+
+def al(ad):
+    for k in KOKLER:
+        for yol in (f"/gamedata/{ad}/1", f"/gamedata/{ad}/0", f"/gamedata/{ad}"):
+            u = k + yol
+            try:
+                r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 HabboArsiv"}), timeout=90)
+                d = r.read()
+                if d.lstrip()[:1] == b"<":
+                    print("tamam:", u); return ET.fromstring(d)
+            except Exception as e:
+                print("olmadı:", u, e)
+    return None
+
+fd = al("figuredata")
+if fd is None:
+    sys.exit("figuredata alınamadı")
+
+# NFT parçaları: figuremap'te kütüphane adında "nft" geçenler
+nft = set()
+fm = al("figuremap")
+if fm is not None:
+    for lib in fm.iter("lib"):
+        if "nft" in (lib.get("id") or "").lower():
+            for p in lib.iter("part"):
+                nft.add((p.get("type"), p.get("id")))
+
+paletler = {}
+for pal in fd.iter("palette"):
+    paletler[pal.get("id")] = [[int(c.get("id")), (c.text or "").strip(), int(c.get("club", "0")), int(c.get("selectable", "1"))] for c in pal.iter("color")]
+
+setler = {}
+for st in fd.iter("settype"):
+    tip = st.get("type"); liste = []
+    for s in st.iter("set"):
+        n = 1 if any((p.get("type"), p.get("id")) in nft for p in s.iter("part")) else 0
+        liste.append([int(s.get("id")), s.get("gender", "U"), int(s.get("club", "0")), int(s.get("colorable", "1")), int(s.get("selectable", "1")), n])
+    setler[tip] = {"pal": st.get("paletteid"), "i": liste}
+
+veri = {"t": datetime.date.today().isoformat(), "p": paletler, "s": setler}
+with open("avatar_veri.js", "w", encoding="utf-8") as f:
+    f.write("var AVATAR_DATA=" + json.dumps(veri, separators=(",", ":"), ensure_ascii=False) + ";")
+print("parça türü:", len(setler), "| toplam parça:", sum(len(v["i"]) for v in setler.values()), "| NFT parça:", sum(1 for v in setler.values() for i in v["i"] if i[5]))
