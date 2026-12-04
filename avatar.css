@@ -11,11 +11,11 @@ body[data-sec=A]{--c1:#ff5fa2;--c2:#ffb457;--cg:rgba(255,95,162,.4);--on:#2a0a18
 .av-sek button[aria-pressed=true]{background:color-mix(in srgb,var(--c1) 18%,transparent);color:var(--c1)}
 .av-ara{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .av-ara select,.av-ara input{width:auto;padding:8px 10px}.av-ara input{flex:1;min-width:150px}
-.av-izg{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;max-height:460px;overflow:auto;padding:2px}
+.av-izg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;max-height:560px;overflow:auto;padding:2px}
 .av-k{position:relative;aspect-ratio:1;display:grid;place-items:center;background:var(--tile);border:1px solid var(--line);border-radius:10px;cursor:pointer;padding:0;overflow:hidden}
 .av-k:hover{border-color:var(--c1)}.av-k[aria-pressed=true]{border-color:var(--c1);box-shadow:0 0 0 2px var(--cg)}
-.av-k img{image-rendering:pixelated;max-width:100%;max-height:100%}
-.av-k i{position:absolute;top:3px;left:3px;font:800 .55rem/1 system-ui;font-style:normal;padding:2px 4px;border-radius:5px;background:#ffb21f;color:#2a1500}
+.av-k img{image-rendering:pixelated;width:100%;height:100%;object-fit:contain}
+.av-k i{position:absolute;top:3px;left:3px;font:800 .68rem/1 system-ui;font-style:normal;padding:3px 5px;border-radius:5px;background:#ffb21f;color:#2a1500}
 .av-k i.n{background:linear-gradient(135deg,#7a5cff,#ff5fa2);color:#fff}.av-k i.v{background:#20d6a0;color:#03211a}
 .av-bos{display:grid;place-items:center;color:var(--mute);font-size:.8rem}
 .av-ren{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
@@ -30,4 +30,4 @@ body[data-sec=A]{--c1:#ff5fa2;--c2:#ffb457;--cg:rgba(255,95,162,.4);--on:#2a0a18
 .av-sag select,.av-sag input{width:100%;padding:8px 10px}
 .av-kod{font:.72rem ui-monospace,Consolas,monospace;word-break:break-all;color:var(--mute);width:100%;text-align:center}
 .av-msg{font-size:.82rem;color:var(--mute);min-height:1.2em;text-align:center}
-@media (max-width:860px){.av-duzen{grid-template-columns:1fr}.av-sag{position:static}.av-izg{max-height:340px}}
+@media (max-width:860px){.av-duzen{grid-template-columns:1fr}.av-sag{position:static}.av-izg{max-height:420px}}

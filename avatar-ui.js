@@ -75,8 +75,8 @@
     $("avy").textContent = tx("yukle"); $("avr").textContent = tx("rastgele"); $("avs0").textContent = tx("sifirla");
     $("avg").textContent = tx("erkek") + " / " + tx("kadin"); $("avdaha").textContent = tx("daha");
     var sec = function (e, l) { l.forEach(function (x) { e.add(new Option(x[1], x[0])); }); };
-    sec($("avsuz"), [["", tx("tumu")], ["0", tx("ucretsiz")], ["1", tx("hc")], ["2", tx("vip")], ["nft", tx("nft")], ["eski", tx("eski")]]);
-    sec($("avpoz"), [["std", tx("yuz") + ": " + tx("normal")], ["sml", tx("yuz") + ": " + tx("gul")], ["sad", tx("yuz") + ": " + tx("uzgun")], ["srp", tx("yuz") + ": " + tx("sasir")], ["agr", tx("yuz") + ": " + tx("kiz")]]);
+    sec($("avsuz"), [["", tx("tumu")], ["0", tx("ucretsiz")], ["1", tx("hc")], ["nft", tx("nft")], ["eski", tx("eski")]]);
+    sec($("avpoz"), [["std", tx("normal")], ["sml", tx("gul")], ["sad", tx("uzgun")], ["srp", tx("sasir")], ["agr", tx("kiz")]]);
     sec($("aveyl"), [["std", tx("normal")], ["wlk", tx("yuru")], ["sit", tx("otur")], ["wav", tx("el")]]);
     sec($("avotel"), Object.keys(OTEL).map(function (k) { return [k, "habbo" + OTEL[k]]; }));
     $("avotel").value = S.otel;
@@ -112,7 +112,8 @@
       if (!uygun(it)) return false;
       if (S.suz === "nft" && !it[5]) return false;
       if (S.suz === "eski" && it[4]) return false;
-      if ((S.suz === "0" || S.suz === "1" || S.suz === "2") && (String(it[2]) !== S.suz || !it[4])) return false;
+      if (S.suz === "0" && (it[2] !== 0 || !it[4])) return false;
+      if (S.suz === "1" && (it[2] < 1 || !it[4])) return false;
       if (q && String(it[0]).indexOf(q) < 0) return false;
       return true;
     });
@@ -141,9 +142,9 @@
       b.setAttribute("aria-pressed", !!(S.f[t] && S.f[t][0] === it[0]));
       var im = new Image(); im.alt = ""; im.loading = "lazy";
       var ren = it[3] ? secimRengi(t, it) : 0, fg = t + "-" + it[0] + (it[3] ? "-" + ren : "");
-      im.src = resimAdres(fg, { yon: 2, boyut: "s", bas: BAS[t] });
+      im.src = resimAdres(fg, { yon: 2, boyut: "l", bas: BAS[t] });
       b.appendChild(im);
-      if (it[5]) b.appendChild(el("i", "n", "NFT")); else if (it[2] === 1) b.appendChild(el("i", "", "HC")); else if (it[2] === 2) b.appendChild(el("i", "v", "VIP"));
+      if (it[5]) b.appendChild(el("i", "n", "NFT")); else if (it[2] >= 1) b.appendChild(el("i", "", "HC"));
       b.onclick = function () {
         var eski = S.f[t], p = palet(t), r = eski && eski[1].length ? eski[1] : [p.length ? p[0][0] : 1];
         S.f[t] = [it[0], it[3] ? r : []]; ciz();
