@@ -18,7 +18,7 @@ body[data-sec=A]{--c1:#ff5fa2;--c2:#ffb457;--cg:rgba(255,95,162,.4);--on:#2a0a18
 .av-k i{position:absolute;top:3px;left:3px;font:800 .68rem/1 system-ui;font-style:normal;padding:3px 5px;border-radius:5px;background:#ffb21f;color:#2a1500}
 .av-k i.n{background:linear-gradient(135deg,#7a5cff,#ff5fa2);color:#fff}.av-k i.v{background:#20d6a0;color:#03211a}
 .av-bos{display:grid;place-items:center;color:var(--mute);font-size:.8rem}
-.av-ren{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.av-ren{display:flex;flex-wrap:wrap;gap:5px}
 .av-ren button{width:22px;height:22px;border-radius:6px;border:2px solid var(--line2);cursor:pointer;padding:0;position:relative}
 .av-ren button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--c1)}
 .av-ren button.h::after{content:"";position:absolute;right:-1px;top:-1px;width:7px;height:7px;border-radius:50%;background:#ffb21f;border:1px solid #000}
@@ -31,3 +31,24 @@ body[data-sec=A]{--c1:#ff5fa2;--c2:#ffb457;--cg:rgba(255,95,162,.4);--on:#2a0a18
 .av-kod{font:.72rem ui-monospace,Consolas,monospace;word-break:break-all;color:var(--mute);width:100%;text-align:center}
 .av-msg{font-size:.82rem;color:var(--mute);min-height:1.2em;text-align:center}
 @media (max-width:860px){.av-duzen{grid-template-columns:1fr}.av-sag{position:static}.av-izg{max-height:420px}}
+
+/* Düzenleme: filtre düğmeleri, cinsiyet seçici, etiketli alanlar */
+.av-sol [hidden],.av-sag [hidden]{display:none!important}
+.av-suz{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.av-suz button{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 14px;border-radius:999px;border:1px solid var(--line2);font-weight:700;font-size:.82rem;color:var(--mute)}
+.av-suz button:hover{color:var(--ink)}
+.av-suz button[aria-pressed=true]{background:color-mix(in srgb,var(--c1) 18%,transparent);border-color:var(--c1);color:var(--c1)}
+.av-renb{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.av-et{font-size:.78rem;font-weight:700;color:var(--mute);margin-bottom:8px}
+.av-cins{display:flex;width:100%;border:1px solid var(--line2);border-radius:10px;overflow:hidden}
+.av-cins button{all:unset;box-sizing:border-box;flex:1;text-align:center;cursor:pointer;padding:8px 0;font-weight:700;font-size:.85rem;color:var(--mute)}
+.av-cins button:hover{color:var(--ink)}
+.av-cins button[aria-pressed=true]{background:color-mix(in srgb,var(--c1) 18%,transparent);color:var(--c1)}
+.av-alan{width:100%;display:flex;flex-direction:column;gap:6px}
+.av-alan label{font-size:.78rem;font-weight:700;color:var(--mute)}
+.av-alan .btn{padding:8px 14px;cursor:pointer;font-size:.85rem}
+.av-alan .av-kod{background:var(--tile);border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:left;cursor:pointer}
+.av-yuk{display:flex;gap:8px}
+.av-yuk input{flex:1;min-width:0;width:auto}
+.av-yuk .btn{flex:none}
+.av-btn .btn{flex:1}
