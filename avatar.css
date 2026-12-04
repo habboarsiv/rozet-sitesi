@@ -74,3 +74,6 @@ body[data-sec=A]{--c1:#ff5fa2;--c2:#ffb457;--cg:rgba(255,95,162,.4);--on:#2a0a18
 .av-ren button{width:20px;height:20px}
 
 .av-yon button{font-size:1.4rem;line-height:1;padding:7px 6px}
+
+.av-ikili{display:flex;gap:8px}
+.av-ikili .av-b{flex:1}

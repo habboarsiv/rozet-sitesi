@@ -11,9 +11,9 @@
   var BAS = { hd: 1, hr: 1, ha: 1, he: 1, ea: 1, fa: 1 };   // küçük resimde yalnızca baş çizilenler
   // Metinler: tr ve en var, diğer diller İngilizceye düşer. Yeni dil eklemek için bir satır eklemen yeter.
   var T = {
-    tr: { baslik: "Avatar editörü", alt: "Parçaları seçerek kendi avatarını tasarla ya da bir oyuncunun avatarını yükleyip üzerinde deneme yap.", erkek: "Erkek", kadin: "Kadın", ara: "Parça kodu ara", tumu: "Tümü", ucretsiz: "Ücretsiz", hc: "HC", vip: "VIP", nft: "NFT", eski: "Eski/seçilemeyen", daha: "Daha fazla göster", yok: "Parça yok", kullanici: "Kullanıcı adı", yukle: "Yükle", rastgele: "Rastgele avatar oluştur", kopyala: "Kopyala", kopyalandi: "Kopyalandı", indir: "Resmi aç", sifirla: "Sıfırla", hata: "Kullanıcı bulunamadı ya da avatar yüklenemedi.", veriYok: "Avatar verisi henüz hazırlanmadı. Biraz sonra tekrar dene.", pose: "Poz", normal: "Duruş", yuru: "Yürüme", otur: "Oturma", el: "El sallama", yuz: "Yüz", ifade: "İfade", solaDon: "Sola döndür", sagaDon: "Sağa döndür", ifadeN: "Normal", yukleBaslik: "Kullanıcıdan yükle", kodBaslik: "Avatar kodu", renk: "Renk", gul: "Gülümseme", uzgun: "Üzgün", sasir: "Şaşkın", kiz: "Kızgın", yukleniyor: "Yükleniyor...",
+    tr: { baslik: "Avatar editörü", alt: "Parçaları seçerek kendi avatarını tasarla ya da bir oyuncunun avatarını yükleyip üzerinde deneme yap.", erkek: "Erkek", kadin: "Kadın", ara: "Parça kodu ara", tumu: "Tümü", ucretsiz: "Ücretsiz", hc: "HC", vip: "VIP", nft: "NFT", eski: "Eski/seçilemeyen", daha: "Daha fazla göster", yok: "Parça yok", kullanici: "Kullanıcı adı", yukle: "Yükle", rastgele: "Rastgele avatar oluştur", kopyala: "Kopyala", kopyalandi: "Kopyalandı", indir: "Resmi aç", sifirla: "Sıfırla", hata: "Kullanıcı bulunamadı ya da avatar yüklenemedi.", veriYok: "Avatar verisi henüz hazırlanmadı. Biraz sonra tekrar dene.", pose: "Poz", normal: "Duruş", yuru: "Yürüme", otur: "Oturma", el: "El sallama", yuz: "Yüz", ifade: "İfade", indirBaslik: "Avatarı indir", hazirlaniyor: "Hazırlanıyor...", indirildi: "İndirildi.", yeniSekme: "Resim yeni sekmede açıldı; sağ tıklayıp kaydedebilirsin.", solaDon: "Sola döndür", sagaDon: "Sağa döndür", ifadeN: "Normal", yukleBaslik: "Kullanıcıdan yükle", kodBaslik: "Avatar kodu", renk: "Renk", gul: "Gülümseme", uzgun: "Üzgün", sasir: "Şaşkın", kiz: "Kızgın", yukleniyor: "Yükleniyor...",
       hd: "Kafa/Vücut", hr: "Saç", ha: "Şapka", he: "Başlık", ea: "Gözlük", fa: "Yüz aksesuarı", ch: "Üst", cc: "Ceket", ca: "Takı", lg: "Alt", sh: "Ayakkabı", wa: "Kemer", cp: "Desen" },
-    com: { baslik: "Avatar editor", alt: "Pick parts to design your own avatar, or load a player's avatar and try changes on it.", erkek: "Male", kadin: "Female", ara: "Search part code", tumu: "All", ucretsiz: "Free", hc: "HC", vip: "VIP", nft: "NFT", eski: "Legacy/unselectable", daha: "Show more", yok: "No parts", kullanici: "Username", yukle: "Load", rastgele: "Create random avatar", kopyala: "Copy", kopyalandi: "Copied", indir: "Open image", sifirla: "Reset", hata: "User not found or avatar couldn't be loaded.", veriYok: "Avatar data isn't ready yet. Please try again later.", pose: "Pose", normal: "Standing", yuru: "Walking", otur: "Sitting", el: "Waving", yuz: "Face", ifade: "Expression", solaDon: "Rotate left", sagaDon: "Rotate right", ifadeN: "Neutral", yukleBaslik: "Load from a user", kodBaslik: "Avatar code", renk: "Color", gul: "Smile", uzgun: "Sad", sasir: "Surprised", kiz: "Angry", yukleniyor: "Loading...",
+    com: { baslik: "Avatar editor", alt: "Pick parts to design your own avatar, or load a player's avatar and try changes on it.", erkek: "Male", kadin: "Female", ara: "Search part code", tumu: "All", ucretsiz: "Free", hc: "HC", vip: "VIP", nft: "NFT", eski: "Legacy/unselectable", daha: "Show more", yok: "No parts", kullanici: "Username", yukle: "Load", rastgele: "Create random avatar", kopyala: "Copy", kopyalandi: "Copied", indir: "Open image", sifirla: "Reset", hata: "User not found or avatar couldn't be loaded.", veriYok: "Avatar data isn't ready yet. Please try again later.", pose: "Pose", normal: "Standing", yuru: "Walking", otur: "Sitting", el: "Waving", yuz: "Face", ifade: "Expression", indirBaslik: "Download avatar", hazirlaniyor: "Preparing...", indirildi: "Downloaded.", yeniSekme: "The image opened in a new tab; right-click it to save.", solaDon: "Rotate left", sagaDon: "Rotate right", ifadeN: "Neutral", yukleBaslik: "Load from a user", kodBaslik: "Avatar code", renk: "Color", gul: "Smile", uzgun: "Sad", sasir: "Surprised", kiz: "Angry", yukleniyor: "Loading...",
       hd: "Head/Body", hr: "Hair", ha: "Hat", he: "Headwear", ea: "Eyewear", fa: "Face accessory", ch: "Top", cc: "Jacket", ca: "Jewelry", lg: "Bottom", sh: "Shoes", wa: "Belt", cp: "Print" }
   };
   var tx = function (k) { var d = T[DIL.sec()] || T.com; return d[k] || T.com[k] || k; };
@@ -42,7 +42,7 @@
     o = o || {};
     return adres() + "/habbo-imaging/avatarimage?figure=" + encodeURIComponent(figure) + "&direction=" + (o.yon != null ? o.yon : S.yon) +
       "&head_direction=" + (o.yon != null ? o.yon : S.yon) + "&gesture=" + (o.poz || S.poz) + "&action=" + (o.eylem || S.eylem) +
-      "&size=" + (o.boyut || "l") + "&img_format=png" + (o.bas ? "&headonly=1" : "");
+      "&size=" + (o.boyut || "l") + "&img_format=" + (o.bicim || "png") + (o.bas ? "&headonly=1" : "");
   }
 
   window.AVATAR_UI = {
@@ -69,6 +69,7 @@
       '<div class="av-alan"><label for="avpoz" id="avl1"></label><select id="avpoz"></select></div>' +
       '<div class="av-alan"><label for="aveyl" id="avl2"></label><select id="aveyl"></select></div>' +
       '<div class="av-btn"><button class="av-b av-p" id="avr" type="button"></button><button class="av-b av-s" id="avs0" type="button"></button></div>' +
+      '<div class="av-alan"><label id="avl5"></label><div class="av-ikili"><button class="av-b av-s" id="avpng" type="button">PNG</button><button class="av-b av-s" id="avgif" type="button">GIF</button></div></div>' +
       '<div class="av-alan"><label for="avu" id="avl3"></label><select id="avotel"></select>' +
       '<div class="av-yuk"><input id="avu" type="search" autocomplete="off" spellcheck="false"><button class="av-b av-p" id="avy" type="button"></button></div></div>' +
       '<div class="av-msg" id="avmsg" role="status" aria-live="polite"></div></aside></div>';
@@ -79,7 +80,7 @@
     $("avsol").textContent = "↺"; $("avsag").textContent = "↻";
     $("avsol").title = tx("solaDon"); $("avsol").setAttribute("aria-label", tx("solaDon"));
     $("avsag").title = tx("sagaDon"); $("avsag").setAttribute("aria-label", tx("sagaDon"));
-    $("avl1").textContent = tx("ifade"); $("avl2").textContent = tx("pose"); $("avl3").textContent = tx("yukleBaslik");
+    $("avl1").textContent = tx("ifade"); $("avl2").textContent = tx("pose"); $("avl3").textContent = tx("yukleBaslik"); $("avl5").textContent = tx("indirBaslik");
     var sec = function (e, l) { l.forEach(function (x) { e.add(new Option(x[1], x[0])); }); };
     sec($("avpoz"), [["std", tx("ifadeN")], ["sml", tx("gul")], ["sad", tx("uzgun")], ["srp", tx("sasir")], ["agr", tx("kiz")]]);
     sec($("aveyl"), [["std", tx("normal")], ["wlk", tx("yuru")], ["sit", tx("otur")], ["wav", tx("el")]]);
@@ -98,9 +99,22 @@
     $("avf").onclick = function () { S.g = "F"; ciz(); };
     $("avr").onclick = rastgele; $("avs0").onclick = function () { varsayilan(); ciz(); };
     $("avy").onclick = kullaniciYukle; $("avu").onkeydown = function (e) { if (e.key === "Enter") kullaniciYukle(); };
+    $("avpng").onclick = function () { indir("png"); }; $("avgif").onclick = function () { indir("gif"); };
     $("avonz").onclick = function () { window.open(resimAdres(kod(), { boyut: "l" }), "_blank", "noopener"); };
     $("avonz").style.cursor = "pointer"; $("avonz").title = tx("indir");
     ciz();
+  }
+
+  function indir(bicim) {
+    var u = resimAdres(kod(), { boyut: "l", bicim: bicim });
+    mesaj(tx("hazirlaniyor"));
+    fetch(u).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (bl) {
+      var a = document.createElement("a"), obj = URL.createObjectURL(bl);
+      a.href = obj; a.download = "habbo-avatar." + bicim; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(obj); }, 5000); mesaj(tx("indirildi"));
+    }).catch(function () {   // tarayıcı doğrudan indirmeye izin vermezse resmi yeni sekmede aç
+      window.open(u, "_blank", "noopener"); mesaj(tx("yeniSekme"));
+    });
   }
 
   function mesaj(m) { $("avmsg").textContent = m || ""; }
