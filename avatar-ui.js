@@ -11,9 +11,9 @@
   var BAS = { hd: 1, hr: 1, ha: 1, he: 1, ea: 1, fa: 1 };   // küçük resimde yalnızca baş çizilenler
   // Metinler: tr ve en var, diğer diller İngilizceye düşer. Yeni dil eklemek için bir satır eklemen yeter.
   var T = {
-    tr: { baslik: "Avatar editörü", alt: "Saç, kıyafet, aksesuar ve NFT parçalarını dene; avatar kodunu kopyala.", erkek: "Erkek", kadin: "Kadın", ara: "Parça kodu ara", tumu: "Tümü", ucretsiz: "Ücretsiz", hc: "HC", vip: "VIP", nft: "NFT", eski: "Eski/seçilemeyen", daha: "Daha fazla göster", yok: "Parça yok", kullanici: "Kullanıcı adı veya avatar kodu", yukle: "Yükle", rastgele: "Rastgele", kopyala: "Kopyala", kopyalandi: "Kopyalandı", indir: "Resmi aç", sifirla: "Sıfırla", hata: "Avatar yüklenemedi.", veriYok: "Avatar verisi henüz hazırlanmadı. Biraz sonra tekrar dene.", pose: "Poz", normal: "Duruş", yuru: "Yürüme", otur: "Oturma", el: "El sallama", yuz: "Yüz", ifade: "İfade", ifadeN: "Normal", yukleBaslik: "Kullanıcıdan yükle", kodBaslik: "Avatar kodu", renk: "Renk", gul: "Gülümseme", uzgun: "Üzgün", sasir: "Şaşkın", kiz: "Kızgın", yukleniyor: "Yükleniyor...",
+    tr: { baslik: "Avatar editörü", alt: "Saç, kıyafet, aksesuar ve NFT parçalarını dene; avatar kodunu kopyala.", erkek: "Erkek", kadin: "Kadın", ara: "Parça kodu ara", tumu: "Tümü", ucretsiz: "Ücretsiz", hc: "HC", vip: "VIP", nft: "NFT", eski: "Eski/seçilemeyen", daha: "Daha fazla göster", yok: "Parça yok", kullanici: "Kullanıcı adı", yukle: "Yükle", rastgele: "Rastgele avatar oluştur", kopyala: "Kopyala", kopyalandi: "Kopyalandı", indir: "Resmi aç", sifirla: "Sıfırla", hata: "Kullanıcı bulunamadı ya da avatar yüklenemedi.", veriYok: "Avatar verisi henüz hazırlanmadı. Biraz sonra tekrar dene.", pose: "Poz", normal: "Duruş", yuru: "Yürüme", otur: "Oturma", el: "El sallama", yuz: "Yüz", ifade: "İfade", solaDon: "Sola döndür", sagaDon: "Sağa döndür", ifadeN: "Normal", yukleBaslik: "Kullanıcıdan yükle", kodBaslik: "Avatar kodu", renk: "Renk", gul: "Gülümseme", uzgun: "Üzgün", sasir: "Şaşkın", kiz: "Kızgın", yukleniyor: "Yükleniyor...",
       hd: "Kafa/Vücut", hr: "Saç", ha: "Şapka", he: "Başlık", ea: "Gözlük", fa: "Yüz aksesuarı", ch: "Üst", cc: "Ceket", ca: "Takı", lg: "Alt", sh: "Ayakkabı", wa: "Kemer", cp: "Desen" },
-    com: { baslik: "Avatar editor", alt: "Try hair, clothes, accessories and NFT items; copy your avatar code.", erkek: "Male", kadin: "Female", ara: "Search part code", tumu: "All", ucretsiz: "Free", hc: "HC", vip: "VIP", nft: "NFT", eski: "Legacy/unselectable", daha: "Show more", yok: "No parts", kullanici: "Username or avatar code", yukle: "Load", rastgele: "Random", kopyala: "Copy", kopyalandi: "Copied", indir: "Open image", sifirla: "Reset", hata: "Couldn't load the avatar.", veriYok: "Avatar data isn't ready yet. Please try again later.", pose: "Pose", normal: "Standing", yuru: "Walking", otur: "Sitting", el: "Waving", yuz: "Face", ifade: "Expression", ifadeN: "Neutral", yukleBaslik: "Load from a user", kodBaslik: "Avatar code", renk: "Color", gul: "Smile", uzgun: "Sad", sasir: "Surprised", kiz: "Angry", yukleniyor: "Loading...",
+    com: { baslik: "Avatar editor", alt: "Try hair, clothes, accessories and NFT items; copy your avatar code.", erkek: "Male", kadin: "Female", ara: "Search part code", tumu: "All", ucretsiz: "Free", hc: "HC", vip: "VIP", nft: "NFT", eski: "Legacy/unselectable", daha: "Show more", yok: "No parts", kullanici: "Username", yukle: "Load", rastgele: "Create random avatar", kopyala: "Copy", kopyalandi: "Copied", indir: "Open image", sifirla: "Reset", hata: "User not found or avatar couldn't be loaded.", veriYok: "Avatar data isn't ready yet. Please try again later.", pose: "Pose", normal: "Standing", yuru: "Walking", otur: "Sitting", el: "Waving", yuz: "Face", ifade: "Expression", solaDon: "Rotate left", sagaDon: "Rotate right", ifadeN: "Neutral", yukleBaslik: "Load from a user", kodBaslik: "Avatar code", renk: "Color", gul: "Smile", uzgun: "Sad", sasir: "Surprised", kiz: "Angry", yukleniyor: "Loading...",
       hd: "Head/Body", hr: "Hair", ha: "Hat", he: "Headwear", ea: "Eyewear", fa: "Face accessory", ch: "Top", cc: "Jacket", ca: "Jewelry", lg: "Bottom", sh: "Shoes", wa: "Belt", cp: "Print" }
   };
   var tx = function (k) { var d = T[DIL.sec()] || T.com; return d[k] || T.com[k] || k; };
@@ -52,7 +52,7 @@
       kok.textContent = tx("yukleniyor");
       yukle("avatar_veri.js?v=" + surum(), function () {
         if (typeof AVATAR_DATA === "undefined") { kok.textContent = tx("veriYok"); return; }
-        D = AVATAR_DATA; varsayilan(); S.otel = DIL.sec(); if (!OTEL[S.otel]) S.otel = "com"; kur();
+        D = AVATAR_DATA; varsayilan(); S.otel = DIL.sec(); if (!OTEL[S.otel]) S.otel = "com"; S.ara = S.otel; kur();
       });
     }
   };
@@ -61,48 +61,42 @@
     kok.innerHTML =
       '<div class="av-bas"><h2></h2><p></p></div><div class="av-duzen"><div class="av-sol">' +
       '<div class="av-sek" id="avsek" role="group"></div>' +
-      '<div class="av-suz" id="avsuz" role="group"></div>' +
-      '<div class="av-izg" id="avizg"></div><button class="more" id="avdaha" type="button" hidden></button>' +
+      '<div class="av-izg" id="avizg"></div>' +
       '<div class="av-renb" id="avrenb"><div class="av-et" id="avrenet"></div><div class="av-ren" id="avren"></div></div></div>' +
       '<aside class="av-sag"><div class="av-onz"><img id="avonz" alt=""></div>' +
-      '<div class="av-yon"><button id="avsol" type="button" aria-label="←">◀</button><button id="avsag" type="button" aria-label="→">▶</button></div>' +
+      '<div class="av-yon"><button id="avsol" type="button"></button><button id="avsag" type="button"></button></div>' +
       '<div class="av-cins" role="group"><button id="avm" type="button"></button><button id="avf" type="button"></button></div>' +
       '<div class="av-alan"><label for="avpoz" id="avl1"></label><select id="avpoz"></select></div>' +
       '<div class="av-alan"><label for="aveyl" id="avl2"></label><select id="aveyl"></select></div>' +
-      '<div class="av-btn"><button class="btn ik" id="avr" type="button"></button><button class="btn ik" id="avs0" type="button"></button></div>' +
-      '<div class="av-alan"><label for="avu" id="avl3"></label><div class="av-yuk"><input id="avu" type="search" autocomplete="off" spellcheck="false"><button class="btn" id="avy" type="button"></button></div></div>' +
-      '<div class="av-alan"><label id="avl4"></label><div class="av-kod" id="avkod"></div><button class="btn ik" id="avkop" type="button"></button></div>' +
+      '<div class="av-btn"><button class="av-b av-p" id="avr" type="button"></button><button class="av-b av-s" id="avs0" type="button"></button></div>' +
+      '<div class="av-alan"><label for="avu" id="avl3"></label><select id="avotel"></select>' +
+      '<div class="av-yuk"><input id="avu" type="search" autocomplete="off" spellcheck="false"><button class="av-b av-p" id="avy" type="button"></button></div></div>' +
       '<div class="av-msg" id="avmsg" role="status" aria-live="polite"></div></aside></div>';
     kok.querySelector("h2").textContent = tx("baslik"); kok.querySelector("p").textContent = tx("alt");
     $("avu").placeholder = tx("kullanici");
     $("avy").textContent = tx("yukle"); $("avr").textContent = tx("rastgele"); $("avs0").textContent = tx("sifirla");
-    $("avm").textContent = tx("erkek"); $("avf").textContent = tx("kadin"); $("avdaha").textContent = tx("daha");
-    $("avl1").textContent = tx("ifade"); $("avl2").textContent = tx("pose"); $("avl3").textContent = tx("yukleBaslik"); $("avl4").textContent = tx("kodBaslik");
-    $("avkop").textContent = tx("kopyala"); $("avrenet").textContent = tx("renk");
+    $("avm").textContent = tx("erkek"); $("avf").textContent = tx("kadin");
+    $("avsol").textContent = "↺ " + tx("solaDon"); $("avsag").textContent = tx("sagaDon") + " ↻";
+    $("avl1").textContent = tx("ifade"); $("avl2").textContent = tx("pose"); $("avl3").textContent = tx("yukleBaslik");
+    $("avrenet").textContent = tx("renk");
     var sec = function (e, l) { l.forEach(function (x) { e.add(new Option(x[1], x[0])); }); };
     sec($("avpoz"), [["std", tx("ifadeN")], ["sml", tx("gul")], ["sad", tx("uzgun")], ["srp", tx("sasir")], ["agr", tx("kiz")]]);
     sec($("aveyl"), [["std", tx("normal")], ["wlk", tx("yuru")], ["sit", tx("otur")], ["wav", tx("el")]]);
-    [["", "tumu"], ["0", "ucretsiz"], ["1", "hc"], ["nft", "nft"]].forEach(function (x) {
-      var b = el("button", "", tx(x[1])); b.type = "button"; b.dataset.v = x[0];
-      b.onclick = function () { S.suz = x[0]; S.say = SAYFA; ciz(); }; $("avsuz").appendChild(b);
-    });
+    sec($("avotel"), Object.keys(OTEL).map(function (k) { return [k, "habbo" + OTEL[k]]; }));
+    $("avotel").value = S.ara;
     SIRA.filter(function (t) { return D.s[t]; }).forEach(function (t) {
       var b = el("button", "", tx(t)); b.type = "button"; b.dataset.t = t;
-      b.onclick = function () { S.tur = t; S.say = SAYFA; S.renkNo = 0; ciz(); }; $("avsek").appendChild(b);
+      b.onclick = function () { S.tur = t; S.renkNo = 0; ciz(); $("avizg").scrollTop = 0; }; $("avsek").appendChild(b);
     });
-    $("avdaha").onclick = function () { S.say += SAYFA; izgara(); };
     $("avsol").onclick = function () { S.yon = (S.yon + 7) % 8; onizle(); };
     $("avsag").onclick = function () { S.yon = (S.yon + 1) % 8; onizle(); };
     $("avpoz").onchange = function () { S.poz = this.value; onizle(); };
     $("aveyl").onchange = function () { S.eylem = this.value; onizle(); };
-    $("avm").onclick = function () { S.g = "M"; S.say = SAYFA; ciz(); };
-    $("avf").onclick = function () { S.g = "F"; S.say = SAYFA; ciz(); };
+    $("avotel").onchange = function () { S.ara = this.value; };
+    $("avm").onclick = function () { S.g = "M"; ciz(); };
+    $("avf").onclick = function () { S.g = "F"; ciz(); };
     $("avr").onclick = rastgele; $("avs0").onclick = function () { varsayilan(); ciz(); };
     $("avy").onclick = kullaniciYukle; $("avu").onkeydown = function (e) { if (e.key === "Enter") kullaniciYukle(); };
-    var kopyalaKod = function () {
-      var k = kod(); if (navigator.clipboard) navigator.clipboard.writeText(k).then(function () { mesaj(tx("kopyalandi")); });
-    };
-    $("avkop").onclick = kopyalaKod; $("avkod").onclick = kopyalaKod;
     $("avonz").onclick = function () { window.open(resimAdres(kod(), { boyut: "l" }), "_blank", "noopener"); };
     $("avonz").style.cursor = "pointer"; $("avonz").title = tx("indir");
     ciz();
@@ -126,7 +120,6 @@
 
   function ciz() {
     kok.querySelectorAll("#avsek button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.t === S.tur); });
-    kok.querySelectorAll("#avsuz button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === S.suz); });
     $("avm").setAttribute("aria-pressed", S.g === "M"); $("avf").setAttribute("aria-pressed", S.g === "F");
     izgara(); renkler(); onizle();
   }
@@ -144,7 +137,7 @@
       kal.onclick = function () { delete S.f[t]; ciz(); }; kutu.appendChild(kal);
     }
     if (!l.length) kutu.appendChild(el("div", "av-bos", tx("yok")));
-    l.slice(0, S.say).forEach(function (it) {
+    l.forEach(function (it) {
       var b = el("button", "av-k"); b.type = "button"; b.title = t + "-" + it[0];
       b.setAttribute("aria-pressed", !!(S.f[t] && S.f[t][0] === it[0]));
       var im = new Image(); im.alt = ""; im.loading = "lazy";
@@ -158,7 +151,6 @@
       };
       kutu.appendChild(b);
     });
-    $("avdaha").hidden = S.say >= l.length;
   }
 
   function renkler() {
@@ -178,7 +170,7 @@
 
   function onizle() {
     var k = kod();
-    $("avonz").src = resimAdres(k); $("avkod").textContent = k; mesaj("");
+    $("avonz").src = resimAdres(k); mesaj("");
   }
 
   function rastgele() {
@@ -195,22 +187,18 @@
 
   function kullaniciYukle() {
     var v = $("avu").value.trim(); if (!v) return;
-    if (v.indexOf("-") > 0 && v.indexOf(".") > 0) {   // avatar kodu
+    if (v.indexOf("-") > 0 && v.indexOf(".") > 0) {   // avatar kodu da yapıştırılabilir
       var f = oku(v); if (Object.keys(f).length) { S.f = f; ciz(); mesaj(""); return; }
     }
     mesaj(tx("yukleniyor"));
-    var sira = [S.otel].concat(Object.keys(OTEL).filter(function (k) { return k !== S.otel; }));
-    (function dene(i) {
-      if (i >= sira.length) { mesaj(tx("hata")); return; }
-      fetch("https://www.habbo" + OTEL[sira[i]] + "/api/public/users?name=" + encodeURIComponent(v), { credentials: "omit" })
-        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-        .then(function (u) {
-          if (!u || !u.figureString) throw 0;
-          S.otel = sira[i];
-          S.f = oku(u.figureString); if (/^F/i.test(u.gender || "")) S.g = "F"; else if (/^M/i.test(u.gender || "")) S.g = "M";
-          ciz(); mesaj("");
-        })
-        .catch(function () { dene(i + 1); });
-    })(0);
+    fetch("https://www.habbo" + OTEL[S.ara] + "/api/public/users?name=" + encodeURIComponent(v), { credentials: "omit" })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (u) {
+        if (!u || !u.figureString) throw 0;
+        S.otel = S.ara;
+        S.f = oku(u.figureString); if (/^F/i.test(u.gender || "")) S.g = "F"; else if (/^M/i.test(u.gender || "")) S.g = "M";
+        ciz(); mesaj("");
+      })
+      .catch(function () { mesaj(tx("hata")); });
   }
 })();
