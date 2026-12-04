@@ -11,9 +11,9 @@
   var BAS = { hd: 1, hr: 1, ha: 1, he: 1, ea: 1, fa: 1 };   // küçük resimde yalnızca baş çizilenler
   // Metinler: tr ve en var, diğer diller İngilizceye düşer. Yeni dil eklemek için bir satır eklemen yeter.
   var T = {
-    tr: { baslik: "Avatar editörü", alt: "Saç, kıyafet, aksesuar ve NFT parçalarını dene; avatar kodunu kopyala.", erkek: "Erkek", kadin: "Kadın", ara: "Parça kodu ara", tumu: "Tümü", ucretsiz: "Ücretsiz", hc: "HC", vip: "VIP", nft: "NFT", eski: "Eski/seçilemeyen", daha: "Daha fazla göster", yok: "Parça yok", kullanici: "Kullanıcı adı", yukle: "Yükle", rastgele: "Rastgele avatar oluştur", kopyala: "Kopyala", kopyalandi: "Kopyalandı", indir: "Resmi aç", sifirla: "Sıfırla", hata: "Kullanıcı bulunamadı ya da avatar yüklenemedi.", veriYok: "Avatar verisi henüz hazırlanmadı. Biraz sonra tekrar dene.", pose: "Poz", normal: "Duruş", yuru: "Yürüme", otur: "Oturma", el: "El sallama", yuz: "Yüz", ifade: "İfade", solaDon: "Sola döndür", sagaDon: "Sağa döndür", ifadeN: "Normal", yukleBaslik: "Kullanıcıdan yükle", kodBaslik: "Avatar kodu", renk: "Renk", gul: "Gülümseme", uzgun: "Üzgün", sasir: "Şaşkın", kiz: "Kızgın", yukleniyor: "Yükleniyor...",
+    tr: { baslik: "Avatar editörü", alt: "Parçaları seçerek kendi avatarını tasarla ya da bir oyuncunun avatarını yükleyip üzerinde deneme yap.", erkek: "Erkek", kadin: "Kadın", ara: "Parça kodu ara", tumu: "Tümü", ucretsiz: "Ücretsiz", hc: "HC", vip: "VIP", nft: "NFT", eski: "Eski/seçilemeyen", daha: "Daha fazla göster", yok: "Parça yok", kullanici: "Kullanıcı adı", yukle: "Yükle", rastgele: "Rastgele avatar oluştur", kopyala: "Kopyala", kopyalandi: "Kopyalandı", indir: "Resmi aç", sifirla: "Sıfırla", hata: "Kullanıcı bulunamadı ya da avatar yüklenemedi.", veriYok: "Avatar verisi henüz hazırlanmadı. Biraz sonra tekrar dene.", pose: "Poz", normal: "Duruş", yuru: "Yürüme", otur: "Oturma", el: "El sallama", yuz: "Yüz", ifade: "İfade", solaDon: "Sola döndür", sagaDon: "Sağa döndür", ifadeN: "Normal", yukleBaslik: "Kullanıcıdan yükle", kodBaslik: "Avatar kodu", renk: "Renk", gul: "Gülümseme", uzgun: "Üzgün", sasir: "Şaşkın", kiz: "Kızgın", yukleniyor: "Yükleniyor...",
       hd: "Kafa/Vücut", hr: "Saç", ha: "Şapka", he: "Başlık", ea: "Gözlük", fa: "Yüz aksesuarı", ch: "Üst", cc: "Ceket", ca: "Takı", lg: "Alt", sh: "Ayakkabı", wa: "Kemer", cp: "Desen" },
-    com: { baslik: "Avatar editor", alt: "Try hair, clothes, accessories and NFT items; copy your avatar code.", erkek: "Male", kadin: "Female", ara: "Search part code", tumu: "All", ucretsiz: "Free", hc: "HC", vip: "VIP", nft: "NFT", eski: "Legacy/unselectable", daha: "Show more", yok: "No parts", kullanici: "Username", yukle: "Load", rastgele: "Create random avatar", kopyala: "Copy", kopyalandi: "Copied", indir: "Open image", sifirla: "Reset", hata: "User not found or avatar couldn't be loaded.", veriYok: "Avatar data isn't ready yet. Please try again later.", pose: "Pose", normal: "Standing", yuru: "Walking", otur: "Sitting", el: "Waving", yuz: "Face", ifade: "Expression", solaDon: "Rotate left", sagaDon: "Rotate right", ifadeN: "Neutral", yukleBaslik: "Load from a user", kodBaslik: "Avatar code", renk: "Color", gul: "Smile", uzgun: "Sad", sasir: "Surprised", kiz: "Angry", yukleniyor: "Loading...",
+    com: { baslik: "Avatar editor", alt: "Pick parts to design your own avatar, or load a player's avatar and try changes on it.", erkek: "Male", kadin: "Female", ara: "Search part code", tumu: "All", ucretsiz: "Free", hc: "HC", vip: "VIP", nft: "NFT", eski: "Legacy/unselectable", daha: "Show more", yok: "No parts", kullanici: "Username", yukle: "Load", rastgele: "Create random avatar", kopyala: "Copy", kopyalandi: "Copied", indir: "Open image", sifirla: "Reset", hata: "User not found or avatar couldn't be loaded.", veriYok: "Avatar data isn't ready yet. Please try again later.", pose: "Pose", normal: "Standing", yuru: "Walking", otur: "Sitting", el: "Waving", yuz: "Face", ifade: "Expression", solaDon: "Rotate left", sagaDon: "Rotate right", ifadeN: "Neutral", yukleBaslik: "Load from a user", kodBaslik: "Avatar code", renk: "Color", gul: "Smile", uzgun: "Sad", sasir: "Surprised", kiz: "Angry", yukleniyor: "Loading...",
       hd: "Head/Body", hr: "Hair", ha: "Hat", he: "Headwear", ea: "Eyewear", fa: "Face accessory", ch: "Top", cc: "Jacket", ca: "Jewelry", lg: "Bottom", sh: "Shoes", wa: "Belt", cp: "Print" }
   };
   var tx = function (k) { var d = T[DIL.sec()] || T.com; return d[k] || T.com[k] || k; };
@@ -76,7 +76,9 @@
     $("avu").placeholder = tx("kullanici");
     $("avy").textContent = tx("yukle"); $("avr").textContent = tx("rastgele"); $("avs0").textContent = tx("sifirla");
     $("avm").textContent = tx("erkek"); $("avf").textContent = tx("kadin");
-    $("avsol").textContent = "↺ " + tx("solaDon"); $("avsag").textContent = tx("sagaDon") + " ↻";
+    $("avsol").textContent = "↺"; $("avsag").textContent = "↻";
+    $("avsol").title = tx("solaDon"); $("avsol").setAttribute("aria-label", tx("solaDon"));
+    $("avsag").title = tx("sagaDon"); $("avsag").setAttribute("aria-label", tx("sagaDon"));
     $("avl1").textContent = tx("ifade"); $("avl2").textContent = tx("pose"); $("avl3").textContent = tx("yukleBaslik");
     var sec = function (e, l) { l.forEach(function (x) { e.add(new Option(x[1], x[0])); }); };
     sec($("avpoz"), [["std", tx("ifadeN")], ["sml", tx("gul")], ["sad", tx("uzgun")], ["srp", tx("sasir")], ["agr", tx("kiz")]]);
@@ -137,27 +139,39 @@
     return a;
   }
 
+  var kutular = [], kalBtn = null;
   function izgara() {
-    var t = S.tur, kutu = $("avig"), kap = $("avizg"), l = liste(t), st = kap.scrollTop; kutu.textContent = "";
+    var t = S.tur, kutu = $("avig"), kap = $("avizg"), f = S.f[t], anahtar = t + "|" + S.g + "|" + S.otel;
+    if (kutu.dataset.k === anahtar) {   // aynı liste: kutuları yeniden çizmeden yalnızca seçimi ve renkleri güncelle
+      if (kalBtn) kalBtn.setAttribute("aria-pressed", !f);
+      kutular.forEach(function (x) {
+        x.b.setAttribute("aria-pressed", !!(f && f[0] === x.it[0]));
+        var n = katman(x.it), u = resimAdres(t + "-" + x.it[0] + (n ? "-" + renkListe(t, n).join("-") : ""), { yon: 2, boyut: "l", bas: BAS[t] });
+        if (x.u !== u) { x.u = u; x.im.src = u; }
+      });
+      return;
+    }
+    kutu.dataset.k = anahtar; kutular = []; kalBtn = null;
+    var l = liste(t), st = kap.scrollTop; kutu.textContent = "";
     // Zorunlu olmayan türlerde "çıkar" düğmesi
     if (t !== "hd") {
-      var kal = el("button", "av-k av-bos", "✕"); kal.type = "button"; kal.setAttribute("aria-pressed", !S.f[t]);
-      kal.onclick = function () { delete S.f[t]; ciz(); }; kutu.appendChild(kal);
+      var kal = el("button", "av-k av-bos", "✕"); kal.type = "button"; kal.setAttribute("aria-pressed", !f);
+      kal.onclick = function () { delete S.f[t]; ciz(); }; kutu.appendChild(kal); kalBtn = kal;
     }
     if (!l.length) kutu.appendChild(el("div", "av-bos", tx("yok")));
     l.forEach(function (it) {
       var b = el("button", "av-k"); b.type = "button"; b.title = t + "-" + it[0];
-      b.setAttribute("aria-pressed", !!(S.f[t] && S.f[t][0] === it[0]));
+      b.setAttribute("aria-pressed", !!(f && f[0] === it[0]));
       var im = new Image(); im.alt = ""; im.loading = "lazy";
-      var n = katman(it), fg = t + "-" + it[0] + (n ? "-" + renkListe(t, n).join("-") : "");
-      im.src = resimAdres(fg, { yon: 2, boyut: "l", bas: BAS[t] });
+      var n = katman(it), u = resimAdres(t + "-" + it[0] + (n ? "-" + renkListe(t, n).join("-") : ""), { yon: 2, boyut: "l", bas: BAS[t] });
+      im.src = u;
       b.appendChild(im);
       if (it[5]) b.appendChild(el("i", "n", "NFT")); else if (it[2] >= 1) b.appendChild(el("i", "", "HC"));
       b.onclick = function () {
         var n = katman(it);
         S.f[t] = [it[0], n ? renkListe(t, n) : []]; ciz();
       };
-      kutu.appendChild(b);
+      kutu.appendChild(b); kutular.push({ b: b, im: im, it: it, u: u });
     });
     kap.scrollTop = st;
   }
