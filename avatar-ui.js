@@ -62,7 +62,7 @@
       '<div class="av-bas"><h2></h2><p></p></div><div class="av-duzen"><div class="av-sol">' +
       '<div class="av-sek" id="avsek" role="group"></div>' +
       '<div class="av-renb" id="avrenb"><div class="av-ren" id="avren"></div></div>' +
-      '<div class="av-izg" id="avizg"></div></div>' +
+      '<div class="av-izg" id="avizg"><div class="av-ig" id="avig"></div></div></div>' +
       '<aside class="av-sag"><div class="av-onz"><img id="avonz" alt=""></div>' +
       '<div class="av-yon"><button id="avsol" type="button"></button><button id="avsag" type="button"></button></div>' +
       '<div class="av-cins" role="group"><button id="avm" type="button"></button><button id="avf" type="button"></button></div>' +
@@ -138,7 +138,7 @@
   }
 
   function izgara() {
-    var t = S.tur, kutu = $("avizg"), l = liste(t), st = kutu.scrollTop; kutu.textContent = "";
+    var t = S.tur, kutu = $("avig"), kap = $("avizg"), l = liste(t), st = kap.scrollTop; kutu.textContent = "";
     // Zorunlu olmayan türlerde "çıkar" düğmesi
     if (t !== "hd") {
       var kal = el("button", "av-k av-bos", "✕"); kal.type = "button"; kal.setAttribute("aria-pressed", !S.f[t]);
@@ -159,7 +159,7 @@
       };
       kutu.appendChild(b);
     });
-    kutu.scrollTop = st;
+    kap.scrollTop = st;
   }
 
   function renkler() {
