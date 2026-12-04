@@ -61,8 +61,8 @@
     kok.innerHTML =
       '<div class="av-bas"><h2></h2><p></p></div><div class="av-duzen"><div class="av-sol">' +
       '<div class="av-sek" id="avsek" role="group"></div>' +
-      '<div class="av-izg" id="avizg"></div>' +
-      '<div class="av-renb" id="avrenb"><div class="av-et" id="avrenet"></div><div class="av-ren" id="avren"></div></div></div>' +
+      '<div class="av-renb" id="avrenb"><div class="av-ren" id="avren"></div></div>' +
+      '<div class="av-izg" id="avizg"></div></div>' +
       '<aside class="av-sag"><div class="av-onz"><img id="avonz" alt=""></div>' +
       '<div class="av-yon"><button id="avsol" type="button"></button><button id="avsag" type="button"></button></div>' +
       '<div class="av-cins" role="group"><button id="avm" type="button"></button><button id="avf" type="button"></button></div>' +
@@ -78,7 +78,6 @@
     $("avm").textContent = tx("erkek"); $("avf").textContent = tx("kadin");
     $("avsol").textContent = "↺ " + tx("solaDon"); $("avsag").textContent = tx("sagaDon") + " ↻";
     $("avl1").textContent = tx("ifade"); $("avl2").textContent = tx("pose"); $("avl3").textContent = tx("yukleBaslik");
-    $("avrenet").textContent = tx("renk");
     var sec = function (e, l) { l.forEach(function (x) { e.add(new Option(x[1], x[0])); }); };
     sec($("avpoz"), [["std", tx("ifadeN")], ["sml", tx("gul")], ["sad", tx("uzgun")], ["srp", tx("sasir")], ["agr", tx("kiz")]]);
     sec($("aveyl"), [["std", tx("normal")], ["wlk", tx("yuru")], ["sit", tx("otur")], ["wav", tx("el")]]);
@@ -129,8 +128,17 @@
     if (f && f[1].length) return f[1][0];
     return p.length ? p[0][0] : 1;
   }
+  function parca(t, id) { var l = D.s[t].i; for (var i = 0; i < l.length; i++) if (l[i][0] === id) return l[i]; return null; }
+  function katman(it) { if (!it) return 0; return it[6] != null ? it[6] : (it[3] ? 1 : 0); }   // kaç renk katmanı var
+  function ilkRenk(t) { var p = palet(t); return p.length ? p[0][0] : 1; }
+  function renkListe(t, n) {   // seçili renkleri koru, eksik katmanı ilk renkle doldur
+    var f = S.f[t], a = [];
+    for (var i = 0; i < n; i++) a.push(f && f[1][i] != null ? f[1][i] : ilkRenk(t));
+    return a;
+  }
+
   function izgara() {
-    var t = S.tur, kutu = $("avizg"), l = liste(t); kutu.textContent = "";
+    var t = S.tur, kutu = $("avizg"), l = liste(t), st = kutu.scrollTop; kutu.textContent = "";
     // Zorunlu olmayan türlerde "çıkar" düğmesi
     if (t !== "hd") {
       var kal = el("button", "av-k av-bos", "✕"); kal.type = "button"; kal.setAttribute("aria-pressed", !S.f[t]);
@@ -141,31 +149,37 @@
       var b = el("button", "av-k"); b.type = "button"; b.title = t + "-" + it[0];
       b.setAttribute("aria-pressed", !!(S.f[t] && S.f[t][0] === it[0]));
       var im = new Image(); im.alt = ""; im.loading = "lazy";
-      var ren = it[3] ? secimRengi(t, it) : 0, fg = t + "-" + it[0] + (it[3] ? "-" + ren : "");
+      var n = katman(it), fg = t + "-" + it[0] + (n ? "-" + renkListe(t, n).join("-") : "");
       im.src = resimAdres(fg, { yon: 2, boyut: "l", bas: BAS[t] });
       b.appendChild(im);
       if (it[5]) b.appendChild(el("i", "n", "NFT")); else if (it[2] >= 1) b.appendChild(el("i", "", "HC"));
       b.onclick = function () {
-        var eski = S.f[t], p = palet(t), r = eski && eski[1].length ? eski[1] : [p.length ? p[0][0] : 1];
-        S.f[t] = [it[0], it[3] ? r : []]; ciz();
+        var n = katman(it);
+        S.f[t] = [it[0], n ? renkListe(t, n) : []]; ciz();
       };
       kutu.appendChild(b);
     });
+    kutu.scrollTop = st;
   }
 
   function renkler() {
     var t = S.tur, kutu = $("avren"), f = S.f[t]; kutu.textContent = "";
-    if (!f || !f[1].length) { $("avrenb").hidden = true; return; }
+    var n = f ? Math.max(f[1].length, katman(parca(t, f[0]))) : 0;
+    if (!n) { $("avrenb").hidden = true; return; }
     $("avrenb").hidden = false;
-    if (f[1].length > 1) {   // iki renkli parçalarda hangi katman düzenleniyor
-      [0, 1].forEach(function (n) { var b = el("button", "av-k", "R" + (n + 1)); b.style.cssText = "width:auto;aspect-ratio:auto;padding:2px 8px"; b.type = "button"; b.setAttribute("aria-pressed", S.renkNo === n); b.onclick = function () { S.renkNo = n; renkler(); }; kutu.appendChild(b); });
-    }
-    palet(t).forEach(function (c) {
-      var b = el("button", c[2] ? "h" : ""); b.type = "button"; b.style.background = "#" + c[1]; b.title = "#" + c[0];
-      b.setAttribute("aria-pressed", f[1][S.renkNo] === c[0]);
-      b.onclick = function () { f[1][S.renkNo] = c[0]; renkler(); onizle(); izgara(); };
-      kutu.appendChild(b);
-    });
+    while (f[1].length < n) f[1].push(ilkRenk(t));
+    var pal = palet(t);
+    for (var k = 0; k < n; k++) (function (k) {
+      var kol = el("div", "av-pal"), sw = el("div", "av-sw");
+      kol.appendChild(el("div", "av-et", n > 1 ? tx("renk") + " " + (k + 1) : tx("renk")));
+      pal.forEach(function (c) {
+        var b = el("button", c[2] ? "h" : ""); b.type = "button"; b.style.background = "#" + c[1]; b.title = "#" + c[0];
+        b.setAttribute("aria-pressed", f[1][k] === c[0]);
+        b.onclick = function () { f[1][k] = c[0]; renkler(); onizle(); izgara(); };
+        sw.appendChild(b);
+      });
+      kol.appendChild(sw); kutu.appendChild(kol);
+    })(k);
   }
 
   function onizle() {
@@ -180,7 +194,9 @@
       var o = D.s[t].i.filter(function (it) { return uygun(it) && it[4] && it[2] === 0 && !it[5]; });
       if (!o.length || (t !== "hd" && t !== "ch" && t !== "lg" && t !== "sh" && t !== "hr" && Math.random() < .7)) return;
       var it = o[Math.floor(Math.random() * o.length)], p = palet(t).filter(function (c) { return !c[2]; });
-      f[t] = [it[0], it[3] && p.length ? [p[Math.floor(Math.random() * p.length)][0]] : []];
+      var n = katman(it), cl = [];
+      for (var i = 0; i < n && p.length; i++) cl.push(p[Math.floor(Math.random() * p.length)][0]);
+      f[t] = [it[0], cl];
     });
     S.f = f; S.say = SAYFA; ciz();
   }

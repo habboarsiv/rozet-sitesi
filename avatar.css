@@ -11,7 +11,7 @@ body[data-sec=A]{--c1:#ff5fa2;--c2:#ffb457;--cg:rgba(255,95,162,.4);--on:#2a0a18
 .av-sek button[aria-pressed=true]{background:color-mix(in srgb,var(--c1) 18%,transparent);color:var(--c1)}
 .av-ara{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .av-ara select,.av-ara input{width:auto;padding:8px 10px}.av-ara input{flex:1;min-width:150px}
-.av-izg{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;max-height:min(640px,75vh);overflow:auto;padding:2px}
+.av-izg{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;height:clamp(300px,52vh,600px);align-content:start;overflow:auto;overscroll-behavior:contain;padding:2px}
 .av-k{position:relative;aspect-ratio:1;display:grid;place-items:center;background:var(--tile);border:1px solid var(--line);border-radius:10px;cursor:pointer;padding:0;overflow:hidden}
 .av-k:hover{border-color:var(--c1)}.av-k[aria-pressed=true]{border-color:var(--c1);box-shadow:0 0 0 2px var(--cg)}
 .av-k img{image-rendering:pixelated;width:100%;height:100%;object-fit:contain}
@@ -30,7 +30,7 @@ body[data-sec=A]{--c1:#ff5fa2;--c2:#ffb457;--cg:rgba(255,95,162,.4);--on:#2a0a18
 .av-sag select,.av-sag input{width:100%;padding:8px 10px}
 .av-kod{font:.72rem ui-monospace,Consolas,monospace;word-break:break-all;color:var(--mute);width:100%;text-align:center}
 .av-msg{font-size:.82rem;color:var(--mute);min-height:1.2em;text-align:center}
-@media (max-width:860px){.av-duzen{grid-template-columns:1fr}.av-sag{position:static}.av-izg{max-height:420px}}
+@media (max-width:860px){.av-duzen{grid-template-columns:1fr}.av-sag{position:static}.av-izg{height:clamp(260px,50vh,420px)}}
 
 /* Düzenleme: filtre düğmeleri, cinsiyet seçici, etiketli alanlar */
 .av-sol [hidden],.av-sag [hidden]{display:none!important}
@@ -62,3 +62,12 @@ body[data-sec=A]{--c1:#ff5fa2;--c2:#ffb457;--cg:rgba(255,95,162,.4);--on:#2a0a18
 .av-btn{flex-direction:column}
 .av-btn .av-b{width:100%}
 .av-yuk .av-b{flex:none;padding:8px 16px}
+
+/* Renkler listenin üstünde; iki renkli parçalarda iki palet yan yana */
+.av-sek{overscroll-behavior-x:contain}
+.av-renb{margin:0 0 12px;padding:0 0 12px;border-top:0;border-bottom:1px solid var(--line)}
+.av-ren{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.av-pal{flex:1 1 260px;min-width:0}
+.av-sw{display:flex;flex-wrap:wrap;gap:4px}
+.av-ren .av-et{margin-bottom:6px}
+.av-ren button{width:20px;height:20px}

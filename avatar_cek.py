@@ -35,15 +35,28 @@ paletler = {}
 for pal in fd.iter("palette"):
     paletler[pal.get("id")] = [[int(c.get("id")), (c.text or "").strip(), int(c.get("club", "0")), int(c.get("selectable", "1"))] for c in pal.iter("color")]
 
+def katman(s):
+    """Parçanın kaç renk katmanı var (0 = renklenmez, 1 = tek renk, 2 = iki renk...)."""
+    if int(s.get("colorable", "1")) == 0:
+        return 0
+    m = 0
+    for pr in s.iter("part"):
+        if pr.get("colorable", "1") == "1":
+            try:
+                m = max(m, int(pr.get("colorindex", "0")))
+            except ValueError:
+                pass
+    return m if m else 1
+
 setler = {}
 for st in fd.iter("settype"):
     tip = st.get("type"); liste = []
     for s in st.iter("set"):
         n = 1 if any((p.get("type"), p.get("id")) in nft for p in s.iter("part")) else 0
-        liste.append([int(s.get("id")), s.get("gender", "U"), int(s.get("club", "0")), int(s.get("colorable", "1")), int(s.get("selectable", "1")), n])
+        liste.append([int(s.get("id")), s.get("gender", "U"), int(s.get("club", "0")), int(s.get("colorable", "1")), int(s.get("selectable", "1")), n, katman(s)])
     setler[tip] = {"pal": st.get("paletteid"), "i": liste}
 
 veri = {"t": datetime.date.today().isoformat(), "p": paletler, "s": setler}
 with open("avatar_veri.js", "w", encoding="utf-8") as f:
     f.write("var AVATAR_DATA=" + json.dumps(veri, separators=(",", ":"), ensure_ascii=False) + ";")
-print("parça türü:", len(setler), "| toplam parça:", sum(len(v["i"]) for v in setler.values()), "| NFT parça:", sum(1 for v in setler.values() for i in v["i"] if i[5]))
+print("parça türü:", len(setler), "| toplam parça:", sum(len(v["i"]) for v in setler.values()), "| iki+ renkli parça:", sum(1 for v in setler.values() for i in v["i"] if i[6] > 1))
