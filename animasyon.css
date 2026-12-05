@@ -1,0 +1,42 @@
+/* Habbo Arşiv - animasyonlar: maskot avatar + rozet kartı efektleri.
+   Kaldırmak için index.html'deki animasyon.css ve animasyon.js satırlarını sil. */
+
+/* ---------- Rozet kartları: eğilme, ışık, parlama ---------- */
+.out.grid .b{position:relative;overflow:hidden;transition:transform .18s ease-out,border-color .12s,box-shadow .12s}
+.out.grid .b::before,.out.grid .b::after{content:"";position:absolute;pointer-events:none;z-index:2;opacity:0}
+.out.grid .b::before{top:-10%;left:-70%;width:45%;height:120%;transform:skewX(-18deg);
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.3) 45%,color-mix(in srgb,var(--acc,#6c8cff) 22%,transparent) 55%,transparent)}
+.out.grid .b::after{inset:0;border-radius:inherit;transition:opacity .2s;
+  background:radial-gradient(200px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.18),transparent 65%)}
+/* YENİ rozetler: altın çerçeve */
+.out.grid .b:has(.nw){border-color:#e8a317;box-shadow:0 0 0 1px rgba(232,163,23,.35),0 0 16px rgba(232,163,23,.28)}
+.out.grid .b:has(.nw):hover{box-shadow:0 0 0 1px rgba(232,163,23,.6),0 0 22px rgba(232,163,23,.45)}
+
+@media (prefers-reduced-motion:no-preference){
+  .out.grid .b.fx{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-2px);will-change:transform}
+  .out.grid .b.fx::before{animation:ha-sweep .8s ease-out}
+  .out.grid .b.fx::after{opacity:1}
+}
+@keyframes ha-sweep{0%{left:-70%;opacity:1}100%{left:140%;opacity:1}}
+
+/* ---------- Maskot avatar ---------- */
+.maskot{position:fixed;right:20px;bottom:0;z-index:30;pointer-events:none;display:flex;flex-direction:column;align-items:center}
+.maskot-img{width:96px;height:auto;pointer-events:auto;cursor:pointer;user-select:none;-webkit-user-drag:none;
+  transform:translateY(110%);transition:transform .6s cubic-bezier(.2,.9,.3,1.2)}
+.maskot.hazir .maskot-img{transform:none}
+.maskot-balon{position:relative;margin-bottom:8px;padding:6px 12px;border-radius:12px;white-space:nowrap;pointer-events:none;
+  background:var(--surface,#fff);color:var(--ink,#111);border:1px solid var(--line,#ddd);
+  font:600 .8rem Manrope,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25);animation:ha-pop .25s ease-out}
+.maskot-balon::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;background:var(--surface,#fff);
+  border-right:1px solid var(--line,#ddd);border-bottom:1px solid var(--line,#ddd);transform:translateX(-50%) rotate(45deg)}
+.maskot-balon[hidden]{display:none}
+@keyframes ha-pop{from{opacity:0;transform:translateY(6px) scale(.9)}to{opacity:1;transform:none}}
+.maskot-x{position:absolute;top:16px;right:-6px;width:20px;height:20px;border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:rgba(0,0,0,.6);color:#fff;font-size:.68rem;line-height:1;opacity:0;transition:opacity .15s;pointer-events:auto}
+.maskot:hover .maskot-x,.maskot-x:focus-visible{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .maskot.hazir .maskot-img{animation:ha-nefes 3.2s ease-in-out .7s infinite}
+}
+@keyframes ha-nefes{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@media (max-width:760px){.maskot{display:none}}
+body[data-sec=A] .maskot{display:none}
