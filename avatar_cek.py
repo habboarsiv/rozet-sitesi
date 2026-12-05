@@ -31,6 +31,22 @@ if fm is not None:
             for p in lib.iter("part"):
                 nft.add((p.get("type"), p.get("id")))
 
+# NFT giysileri: Habbo bunları figuremap'te değil, furnidata'da "furniline" alanında "nft" geçen
+# kıyafet eşyaları olarak işaretler. Eşyanın customparams alanında giysinin parça numarası yazar.
+nft_set = set()
+fu = al("furnidata_xml")
+if fu is not None:
+    for ft in fu.iter("furnitype"):
+        hat = (ft.findtext("furniline") or "").lower()
+        ad = (ft.get("classname") or "").lower()
+        if "nft" in hat and "clothing" in ad:
+            for x in (ft.findtext("customparams") or "").replace(";", ",").split(","):
+                if x.strip().isdigit():
+                    nft_set.add(int(x.strip()))
+    print("furnidata'dan bulunan NFT giysi numarası:", len(nft_set))
+else:
+    print("furnidata alınamadı, NFT tespiti yalnızca figuremap'e dayanıyor")
+
 paletler = {}
 for pal in fd.iter("palette"):
     paletler[pal.get("id")] = [[int(c.get("id")), (c.text or "").strip(), int(c.get("club", "0")), int(c.get("selectable", "1"))] for c in pal.iter("color")]
@@ -52,7 +68,7 @@ setler = {}
 for st in fd.iter("settype"):
     tip = st.get("type"); liste = []
     for s in st.iter("set"):
-        n = 1 if any((p.get("type"), p.get("id")) in nft for p in s.iter("part")) else 0
+        n = 1 if (int(s.get("id")) in nft_set or any((p.get("type"), p.get("id")) in nft for p in s.iter("part"))) else 0
         liste.append([int(s.get("id")), s.get("gender", "U"), int(s.get("club", "0")), int(s.get("colorable", "1")), int(s.get("selectable", "1")), n, katman(s)])
     setler[tip] = {"pal": st.get("paletteid"), "i": liste}
 
