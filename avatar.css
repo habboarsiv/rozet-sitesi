@@ -15,7 +15,7 @@ body[data-sec=A]{--c1:#ff5fa2;--c2:#ffb457;--cg:rgba(255,95,162,.4);--on:#2a0a18
 .av-ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
 .av-k{position:relative;aspect-ratio:1;display:grid;place-items:center;background:var(--tile);border:1px solid var(--line);border-radius:10px;cursor:pointer;padding:0;overflow:hidden}
 .av-k:hover{border-color:var(--c1)}.av-k[aria-pressed=true]{border-color:var(--c1);box-shadow:0 0 0 2px var(--cg)}
-.av-k img{image-rendering:pixelated;width:100%;height:100%;object-fit:contain}
+.av-k img{position:absolute;inset:0;image-rendering:pixelated;width:100%;height:100%;object-fit:contain}
 .av-k i{position:absolute;top:3px;left:3px;font:800 .68rem/1 system-ui;font-style:normal;padding:3px 5px;border-radius:5px;background:#ffb21f;color:#2a1500}
 .av-k i.n{background:linear-gradient(135deg,#7a5cff,#ff5fa2);color:#fff}.av-k i.v{background:#20d6a0;color:#03211a}
 .av-bos{display:grid;place-items:center;color:var(--mute);font-size:.8rem}
@@ -79,3 +79,9 @@ body[data-sec=A]{--c1:#ff5fa2;--c2:#ffb457;--cg:rgba(255,95,162,.4);--on:#2a0a18
 .av-ikili .av-b{flex:1}
 
 .av-msg a{color:var(--c1);font-weight:700}
+
+/* Giysi kutularında avatarın tamamı yerine ilgili bölge görünsün (üst gövde, bel, bacak, ayakkabı) */
+.av-k.t-ch img,.av-k.t-cc img,.av-k.t-ca img,.av-k.t-cp img{inset:auto;object-fit:fill;max-width:none;width:128%;height:auto;left:-14%;top:-84%}
+.av-k.t-wa img{inset:auto;object-fit:fill;max-width:none;width:160%;height:auto;left:-30%;top:-160%}
+.av-k.t-lg img{inset:auto;object-fit:fill;max-width:none;width:128%;height:auto;left:-14%;top:-118%}
+.av-k.t-sh img{inset:auto;object-fit:fill;max-width:none;width:228%;height:auto;left:-64%;top:-293%}
