@@ -101,7 +101,7 @@
     $("avy").onclick = kullaniciYukle; $("avu").onkeydown = function (e) { if (e.key === "Enter") kullaniciYukle(); };
     $("avpng").onclick = function () { indir("png"); }; $("avgif").onclick = function () { indir("gif"); };
     $("avonz").onclick = function () { window.open(resimAdres(kod(), { boyut: "l" }), "_blank", "noopener"); };
-    $("avonz").style.cursor = "pointer"; $("avonz").title = tx("indir");
+    $("avonz").style.cursor = "pointer"; $("avonz").title = tx("indir"); $("avonz").fetchPriority = "high";
     ciz();
   }
 
@@ -258,7 +258,7 @@
   function ciz() {
     kok.querySelectorAll("#avsek button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.t === S.tur); });
     $("avm").setAttribute("aria-pressed", S.g === "M"); $("avf").setAttribute("aria-pressed", S.g === "F");
-    izgara(); renkler(); onizle();
+    onizle(); renkler(); izgara();   // önce büyük önizleme istenir
   }
 
   function secimRengi(t, it) {
@@ -275,19 +275,30 @@
     return a;
   }
 
-  var kutular = [], kalBtn = null;
+  var kutular = [], kalBtn = null, gozcu = null, gz = 0;
+  function kucukAdres(t, it) {
+    var n = katman(it);
+    return resimAdres(t + "-" + it[0] + (n ? "-" + renkListe(t, n).join("-") : ""), { yon: 2, boyut: "l", bas: BAS[t], poz: "std", eylem: "std" });
+  }
+  function yukleKucuk(x) { if (x.gor && x.im.getAttribute("src") !== x.u) x.im.src = x.u; }
+  function kucukleriYenile() {   // seçim/renk değişince: yalnızca ekranda görünen küçük resimler yenilenir
+    var t = S.tur;
+    kutular.forEach(function (x) { x.u = kucukAdres(t, x.it); yukleKucuk(x); });
+  }
+
   function izgara() {
     var t = S.tur, kutu = $("avig"), kap = $("avizg"), f = S.f[t], anahtar = t + "|" + S.g + "|" + S.otel;
-    if (kutu.dataset.k === anahtar) {   // aynı liste: kutuları yeniden çizmeden yalnızca seçimi ve renkleri güncelle
+    if (kutu.dataset.k === anahtar) {   // aynı liste: kutuları yeniden çizme; seçimi hemen, küçük resimleri biraz sonra güncelle
       if (kalBtn) kalBtn.setAttribute("aria-pressed", !f);
-      kutular.forEach(function (x) {
-        x.b.setAttribute("aria-pressed", !!(f && f[0] === x.it[0]));
-        var n = katman(x.it), u = resimAdres(t + "-" + x.it[0] + (n ? "-" + renkListe(t, n).join("-") : ""), { yon: 2, boyut: "l", bas: BAS[t], poz: "std", eylem: "std" });
-        if (x.u !== u) { x.u = u; x.im.src = u; }
-      });
+      kutular.forEach(function (x) { x.b.setAttribute("aria-pressed", !!(f && f[0] === x.it[0])); });
+      clearTimeout(gz); gz = setTimeout(kucukleriYenile, 350);
       return;
     }
-    kutu.dataset.k = anahtar; kutular = []; kalBtn = null;
+    kutu.dataset.k = anahtar; kutular = []; kalBtn = null; clearTimeout(gz);
+    if (gozcu) gozcu.disconnect();
+    gozcu = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var x = e.target._x; x.gor = e.isIntersecting; if (x.gor) yukleKucuk(x); });
+    }, { root: kap, rootMargin: "300px" }) : null;
     var l = liste(t), st = kap.scrollTop; kutu.textContent = "";
     // Zorunlu olmayan türlerde "çıkar" düğmesi
     if (t !== "hd") {
@@ -298,16 +309,16 @@
     l.forEach(function (it) {
       var b = el("button", "av-k t-" + t); b.type = "button"; b.title = t + "-" + it[0];
       b.setAttribute("aria-pressed", !!(f && f[0] === it[0]));
-      var im = new Image(); im.alt = ""; im.loading = "lazy";
-      var n = katman(it), u = resimAdres(t + "-" + it[0] + (n ? "-" + renkListe(t, n).join("-") : ""), { yon: 2, boyut: "l", bas: BAS[t], poz: "std", eylem: "std" });
-      im.src = u;
+      var im = new Image(); im.alt = ""; im.fetchPriority = "low";
       b.appendChild(im);
       if (it[5]) b.appendChild(el("i", "n", "NFT")); else if (it[2] >= 1) b.appendChild(el("i", "", "HC"));
       b.onclick = function () {
         var n = katman(it);
         S.f[t] = [it[0], n ? renkListe(t, n) : []]; ciz();
       };
-      kutu.appendChild(b); kutular.push({ b: b, im: im, it: it, u: u });
+      kutu.appendChild(b);
+      var x = { b: b, im: im, it: it, u: kucukAdres(t, it), gor: !gozcu }; b._x = x; kutular.push(x);
+      if (gozcu) gozcu.observe(b); else yukleKucuk(x);
     });
     kap.scrollTop = st;
   }
