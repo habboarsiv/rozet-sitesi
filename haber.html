@@ -11,7 +11,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#0f1218;--surface:#171b24;--line:#2a3040;--ink:#eef1f6;--mute:#98a2b3;--acc:#6b93ff;--accS:#1d2a4d}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 Manrope,system-ui,sans-serif}
-main{max-width:820px;margin:0 auto;padding:24px 16px 70px}
+main{max-width:1280px;margin:0 auto;padding:24px 20px 70px}
 .geri{color:var(--acc);font-weight:600;font-size:.9rem;text-decoration:none}
 article{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-top:14px;overflow:hidden}
 .kapak{display:block;width:100%;max-height:380px;object-fit:cover}
@@ -140,13 +140,49 @@ b.yo-ad{cursor:default;color:var(--mute)}
 .yy-d{all:unset;box-sizing:border-box;cursor:pointer;margin:6px 0 10px;padding:4px 2px;color:var(--c1);font:800 .84rem Manrope,sans-serif}
 .yy-d:hover,.yy-d:focus-visible{text-decoration:underline}
 .yy-d:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+
+/* ---- iki sütunlu düzen: solda haber, sağda yapışkan yorum paneli ---- */
+.duzen{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;align-items:start;margin-top:14px}
+.duzen:has(#yrm[hidden]){grid-template-columns:minmax(0,1fr)}
+.duzen:has(#yrm[hidden]) .sag{display:none}
+.sol{min-width:0}.sol article{margin-top:0}
+.sag{position:sticky;top:calc(var(--sh-h,70px) + 14px);min-width:0}
+.sag .yrm{margin-top:0;padding:16px 16px 8px;display:flex;flex-direction:column;
+  max-height:calc(100vh - var(--sh-h,70px) - 28px);max-height:calc(100dvh - var(--sh-h,70px) - 28px)}
+.sag .yrm h2{flex:none;margin:0 0 12px;font-size:1.2rem}
+.sag #yform{flex:none}
+.sag #yliste{flex:1 1 auto;min-height:0;margin:10px -16px 0;padding:0 16px 8px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.sag .yf{gap:10px}
+.sag .yf>.av,.sag .yo-av .av{width:40px;height:40px}
+.sag .yf.yanit>.av{width:34px;height:34px}
+.sag .yrm .yf textarea{min-height:68px;max-height:160px}
+.sag .yo{gap:10px}
+.sag .yy{margin-left:24px;padding-left:10px}
+.sag .yf-alt{gap:8px}
+.sag .yrm .yf .btn{padding:9px 16px}
+/* rozet açıklama balonu panel genişliğine sığsın (kaydırma alanında yandan kesilmesin) */
+.sag .yo-bas{position:relative}
+.sag .yo-bas .rol[data-ip]{position:static}
+.sag .yo-bas .rol[data-ip]::after{left:0;right:auto;max-width:min(240px,100%)}
+/* yanıt kutusu liste içinde açıldığında emoji/GIF seçici kaydırma alanında kesilmesin: akışa dahil olsun */
+.sag #yliste .yp{position:static;margin:8px 0 0;box-shadow:none}
+@media (max-width:1000px){
+  .duzen{grid-template-columns:minmax(0,1fr)}
+  .sag{position:static}
+  .sag .yrm{max-height:none;margin-top:4px;padding:18px 16px 8px}
+  .sag #yliste{overflow:visible;margin:10px 0 0;padding:0}
+}
 </style>
 </head>
 <body data-sec="H" data-nav="H">
 <main>
 <a class="geri" href="haberler">← Tüm haberler</a>
-<article id="haber"><div class="govde">Yükleniyor...</div></article>
+<div class="duzen">
+<div class="sol"><article id="haber"><div class="govde">Yükleniyor...</div></article></div>
+<aside class="sag" aria-label="Yorumlar">
 <section class="yrm" id="yrm" hidden><h2 id="yb">Yorumlar</h2><div id="yform"></div><div id="yliste"></div></section>
+</aside>
+</div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
 <script src="hesap.js"></script>
@@ -186,6 +222,16 @@ async function ilkDeneme(secenekler, yol) {
   for (const s of secenekler) { r = await HESAP.rest(yol(s)); if (r.ok) return r; }
   return r;
 }
+
+/* ---------- üst çubuk yüksekliği: yapışkan yorum paneli başlığın altından başlasın ---------- */
+let shGoz = false;
+function shOlc() {
+  const hd = $("siteHeader") || document.querySelector(".sh");
+  if (!hd) return;
+  document.documentElement.style.setProperty("--sh-h", hd.offsetHeight + "px");
+  if (!shGoz && window.ResizeObserver) { shGoz = true; new ResizeObserver(shOlc).observe(hd); }
+}
+shOlc(); addEventListener("resize", shOlc); addEventListener("load", shOlc); document.addEventListener("DOMContentLoaded", shOlc);
 
 /* ---------- yorumlar ---------- */
 const YMAX = 300;
@@ -359,6 +405,7 @@ async function yorumlariKur(n) {
 
   async function yukle(vurguId) {
     const r = await ilkDeneme(YSEC, s => "yorumlar?haber_id=eq." + n.id + "&select=" + s + "&order=olusturma.desc&limit=200");
+    const kayma = liste.scrollTop;   // panel içinde kaydırılıyor: yenilenince başa atmasın
     liste.textContent = "";
     if (!r || !r.ok) { liste.appendChild(el("p", "yrm-bos", "Yorumlar yüklenemedi. Sayfayı yenileyip tekrar dene.")); return; }
     const hepsi = r.v; baslik(hepsi.length);
@@ -385,6 +432,9 @@ async function yorumlariKur(n) {
       }
       liste.appendChild(dal);
     });
+    liste.scrollTop = kayma;
+    const yn = vurguId && liste.querySelector(".yo.yeni");
+    if (yn) yn.scrollIntoView({ block: "nearest" });
   }
 
   if (!h) {
