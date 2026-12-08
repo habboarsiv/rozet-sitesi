@@ -51,6 +51,18 @@ details.nasil summary{cursor:pointer;font-weight:700}details.nasil ol{margin:8px
 .ql-snow .ql-picker.ql-font .ql-picker-label::before,.ql-snow .ql-picker.ql-font .ql-picker-item::before{content:'Normal'}
 .ql-snow .ql-picker.ql-font .ql-picker-label[data-value=serif]::before,.ql-snow .ql-picker.ql-font .ql-picker-item[data-value=serif]::before{content:'Klasik'}
 .ql-snow .ql-picker.ql-font .ql-picker-label[data-value=monospace]::before,.ql-snow .ql-picker.ql-font .ql-picker-item[data-value=monospace]::before{content:'Daktilo'}
+/* araç çubuğu: sayfayı kaydırınca ekranın üstünde (site başlığının altında) kalır */
+.ql-toolbar.ql-snow{position:sticky;top:var(--sh-h,64px);z-index:30;box-shadow:0 8px 18px -12px rgba(0,0,0,.7)}
+/* "Bölüm başlığı" ve yazı tipi menüleri: yazı kesilmesin, düzgün bir düğme gibi görünsün */
+.ql-snow .ql-picker.ql-header{width:140px}
+.ql-snow .ql-picker.ql-font{width:96px}
+.ql-snow .ql-picker.ql-header .ql-picker-label,.ql-snow .ql-picker.ql-font .ql-picker-label{padding-left:10px;border:1px solid var(--line);border-radius:8px;font-weight:600}
+.ql-snow .ql-picker.ql-header .ql-picker-label::before,.ql-snow .ql-picker.ql-header .ql-picker-item::before,
+.ql-snow .ql-picker.ql-font .ql-picker-label::before,.ql-snow .ql-picker.ql-font .ql-picker-item::before{font-size:.92rem!important;line-height:24px;font-family:Manrope,system-ui,sans-serif!important;white-space:nowrap}
+.ql-snow .ql-picker.ql-header .ql-picker-label.ql-active,.ql-snow .ql-picker.ql-font .ql-picker-label.ql-active{border-color:var(--acc);background:var(--accS);color:var(--acc)}
+.ql-snow .ql-picker.ql-header .ql-picker-label{padding-right:22px}
+.ql-snow .ql-picker.ql-header .ql-picker-label svg,.ql-snow .ql-picker.ql-font .ql-picker-label svg{right:4px}
+.ql-snow .ql-picker.ql-header .ql-picker-options,.ql-snow .ql-picker.ql-font .ql-picker-options{min-width:100%}
 [hidden]{display:none!important}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
@@ -291,6 +303,19 @@ $("geriBtn").onclick = () => { goster("liste"); listele(); };
   if (!h) { k.hidden = false; k.innerHTML = 'Haber yazmak için <a href="#" data-giris="giris">giriş yapmalısın</a>.'; return; }
   if (!["yazar", "moderator", "yonetici"].includes(SITE.rolOf(h))) { k.hidden = false; k.textContent = "Bu sayfa sadece yazarlar, moderatörler ve yöneticiler içindir."; return; }
   kurEditor(); ipuclari(); goster("liste"); listele();
+})();
+</script>
+<script>
+/* Araç çubuğu, sabit site başlığının hemen altında dursun: başlığın yüksekliğini ölçüp --sh-h değişkenine yazar */
+(function () {
+  function olc() {
+    const h = document.getElementById("siteHeader");
+    document.documentElement.style.setProperty("--sh-h", (h ? Math.round(h.getBoundingClientRect().height) : 0) + "px");
+    return !!h;
+  }
+  let n = 0;
+  const t = setInterval(() => { if (olc() || ++n > 40) { clearInterval(t); const h = document.getElementById("siteHeader"); if (h && window.ResizeObserver) new ResizeObserver(olc).observe(h); } }, 100);
+  window.addEventListener("resize", olc);
 })();
 </script>
 </body>
