@@ -61,3 +61,6 @@ body[data-sec=G]{--c1:#9be03a;--c2:#3fd58a;--cg:rgba(120,220,70,.38);--on:#10200
 .gv-tur:hover{color:var(--ink);border-color:var(--c1)}
 .gv-tur[aria-pressed="true"]{background:linear-gradient(135deg,var(--c1),var(--c2));border-color:transparent;color:var(--on)}
 .gv-tur:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+
+/* Avatar sekmesinin renk değişkenleri tanımlı olmadığı için noktası görünmüyordu */
+#mA{--t1:#5b86ff;--t2:#a67cff;--to:#fff}
