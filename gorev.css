@@ -1,0 +1,37 @@
+/* Habbo Arşiv - Görevler bölümü. index.html'de tema.css, site.css ve hero.css'ten SONRA yüklenir.
+   Renkler tema.css'teki değişkenlerden gelir (açık ve koyu temaya kendiliğinden uyar). */
+
+/* bölümün kendi rengi: limon / yeşil */
+body[data-sec=G]{--c1:#9be03a;--c2:#3fd58a;--cg:rgba(120,220,70,.38);--on:#10200a}
+@media (prefers-color-scheme:light){body[data-sec=G]{--c1:#5aa40a;--c2:#1f9d58;--cg:rgba(80,160,20,.26);--on:#fff}}
+#mG{--t1:#9be03a;--t2:#3fd58a;--to:#10200a}
+@media (prefers-color-scheme:light){#mG{--t1:#5aa40a;--t2:#1f9d58;--to:#fff}}
+
+.gv-bas{margin-bottom:18px}
+.gv-bas h2{margin:0 0 4px;font-size:1.5rem;letter-spacing:-.02em}
+.gv-bas p{margin:0;color:var(--mute);max-width:70ch}
+.gv-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.gv-tools input[type=search]{flex:1 1 240px;min-width:0}
+.gv-say{margin:0 0 14px;color:var(--mute);font-weight:600}
+
+.gv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.gv-k{display:flex;flex-direction:column;gap:10px;padding:16px;
+  border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 8%,transparent),transparent 55%),var(--surface);
+  box-shadow:var(--hi),var(--shadow);transition:transform .18s,border-color .18s,box-shadow .18s}
+.gv-k:hover{transform:translateY(-3px);border-color:var(--c1);box-shadow:0 18px 40px -14px var(--cg)}
+.gv-ust{display:flex;align-items:center;gap:12px}
+.gv-ik{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;font-size:1.5rem;
+  background:color-mix(in srgb,var(--c1) 16%,transparent);border:1px solid color-mix(in srgb,var(--c1) 35%,var(--line))}
+.gv-ad{margin:0;font:800 1.1rem/1.25 "Bricolage Grotesque",Manrope,system-ui,sans-serif;letter-spacing:-.01em;overflow-wrap:anywhere}
+.gv-nasil{margin:0;color:var(--ink);line-height:1.5}
+.gv-mobi{all:unset;box-sizing:border-box;cursor:pointer;align-self:flex-start;margin-top:auto;padding:7px 13px;
+  border:1px solid var(--line2);border-radius:10px;background:var(--glass);font-weight:700;font-size:.85rem;color:var(--c1);
+  transition:border-color .15s,box-shadow .15s}
+.gv-mobi:hover{border-color:var(--c1);box-shadow:0 0 0 3px var(--cg)}
+.gv-mobi:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+.gv-bos{grid-column:1/-1}
+.gv-not{margin:18px 0 0;padding:12px 16px;border:1px dashed var(--line2);border-radius:12px;color:var(--mute);font-size:.9rem}
+
+@media (max-width:760px){.gv-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.gv-k{transition:none}.gv-k:hover{transform:none}}
