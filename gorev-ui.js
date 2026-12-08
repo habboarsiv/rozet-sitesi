@@ -16,7 +16,7 @@
   // Türkçe harfleri (İ, ı, ş...) karıştırmadan küçültür; aramada büyük/küçük harf fark etmesin
   const kucult = s => String(s || "").toLocaleLowerCase("tr");
 
-  // "Mobiyi bul": Mobiler sekmesini açar ve arama kutusuna mobi adını yazar
+  // Mobiye tıklayınca: Mobiler sekmesini açar ve arama kutusuna mobi adını yazar
   function mobiyeGit(ad) {
     const dugme = document.getElementById("mM");
     if (!dugme) return;
@@ -32,16 +32,44 @@
     }, 100);
   }
 
+  // Mobinin küçük resmi (Habbo'nun herkese açık görselleri). Yüklenmezse resim kaldırılır, ad ve kod yine görünür.
+  function mobiResmi(m) {
+    const kap = el("span", "gv-mr");
+    if (m.kod && m.r) {
+      const im = new Image();
+      im.alt = ""; im.loading = "lazy";
+      im.src = "https://images.habbo.com/dcr/hof_furni/" + m.r + "/" + m.kod + "_icon.png";
+      im.onerror = () => { im.remove(); };
+      kap.appendChild(im);
+    }
+    return kap;
+  }
+
   function kart(g) {
     const k = el("article", "gv-k");
     const ust = el("div", "gv-ust");
     const ik = el("span", "gv-ik", g.ikon || "⭐"); ik.setAttribute("aria-hidden", "true");
     ust.append(ik, el("h3", "gv-ad", g.ad));
     k.append(ust, el("p", "gv-nasil", g.nasil));
-    if (g.mobi) {
-      const b = el("button", "gv-mobi", "Mobiyi bul"); b.type = "button";
-      b.onclick = () => mobiyeGit(g.mobi);
-      k.appendChild(b);
+    if (g.adimlar && g.adimlar.length) {
+      const ol = el("ol", "gv-adim");
+      g.adimlar.forEach(a => ol.appendChild(el("li", null, a)));
+      k.appendChild(ol);
+    }
+    if (g.mobi && g.mobi.length) {
+      k.appendChild(el("p", "gv-mbas", g.mobi.length > 1 ? "Kullanılacak mobiler" : "Kullanılacak mobi"));
+      const liste = el("div", "gv-ml");
+      g.mobi.forEach(m => {
+        const b = el("button", "gv-mobi"); b.type = "button";
+        b.title = "Mobiler sekmesinde göster";
+        const met = el("span", "gv-mm");
+        met.append(el("b", null, m.ad), el("small", null, m.kod || ""));
+        b.append(mobiResmi(m), met);
+        b.onclick = () => mobiyeGit(g.ara || m.ad);
+        liste.appendChild(b);
+      });
+      k.appendChild(liste);
+      k.appendChild(el("p", "gv-ipucu", "Mobiye tıklayınca Mobiler sekmesinde açılır."));
     }
     return k;
   }
@@ -49,7 +77,7 @@
   function ciz() {
     const liste = typeof GOREVLER !== "undefined" ? GOREVLER : [];
     const q = kucult(UI.q.value).trim();
-    const sonuc = liste.filter(g => !q || kucult(g.ad + " " + g.nasil).includes(q));
+    const sonuc = liste.filter(g => !q || kucult(g.ad + " " + g.nasil + " " + (g.mobi || []).map(m => m.ad).join(" ")).includes(q));
     UI.say.textContent = sonuc.length.toLocaleString("tr-TR") + " görev" + (q ? " bulundu" : "");
     UI.grid.innerHTML = "";
     if (!liste.length) {
@@ -69,7 +97,7 @@
     const bas = el("div", "gv-bas");
     bas.append(
       el("h2", null, "Günlük görevler"),
-      el("p", null, "Habbo'da her gün 3 görev verilir. Sana hangileri geldiyse aşağıdan bul, nasıl yapıldığına bak ve hemen tamamla.")
+      el("p", null, "Günlük görevlerin nasıl yapıldığına buradan bakabilirsiniz. Size verilen görevi bulun, adımları izleyin ve kullanılacak mobiyi görün.")
     );
     const tools = el("div", "gv-tools");
     const q = el("input"); q.type = "search"; q.placeholder = "Görev adında ara"; q.setAttribute("aria-label", "Görev ara");
@@ -78,7 +106,7 @@
     UI.q = q;
     UI.say = el("p", "gv-say"); UI.say.setAttribute("aria-live", "polite");
     UI.grid = el("div", "gv-grid");
-    const not = el("p", "gv-not", "Sende burada olmayan bir görev mi var? Eksik görevleri yakında ekleyeceğiz.");
+    const not = el("p", "gv-not", "Burada olmayan bir görev mi geldi? Eksik görevleri yakında ekleyeceğiz.");
     kok.append(bas, tools, UI.say, UI.grid, not);
     let tm;
     q.oninput = () => { clearTimeout(tm); tm = setTimeout(ciz, 120); };

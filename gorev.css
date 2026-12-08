@@ -14,7 +14,7 @@ body[data-sec=G]{--c1:#9be03a;--c2:#3fd58a;--cg:rgba(120,220,70,.38);--on:#10200
 .gv-tools input[type=search]{flex:1 1 240px;min-width:0}
 .gv-say{margin:0 0 14px;color:var(--mute);font-weight:600}
 
-.gv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.gv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .gv-k{display:flex;flex-direction:column;gap:10px;padding:16px;
   border:1px solid var(--line);border-radius:16px;
   background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 8%,transparent),transparent 55%),var(--surface);
@@ -25,13 +25,31 @@ body[data-sec=G]{--c1:#9be03a;--c2:#3fd58a;--cg:rgba(120,220,70,.38);--on:#10200
   background:color-mix(in srgb,var(--c1) 16%,transparent);border:1px solid color-mix(in srgb,var(--c1) 35%,var(--line))}
 .gv-ad{margin:0;font:800 1.1rem/1.25 "Bricolage Grotesque",Manrope,system-ui,sans-serif;letter-spacing:-.01em;overflow-wrap:anywhere}
 .gv-nasil{margin:0;color:var(--ink);line-height:1.5}
-.gv-mobi{all:unset;box-sizing:border-box;cursor:pointer;align-self:flex-start;margin-top:auto;padding:7px 13px;
-  border:1px solid var(--line2);border-radius:10px;background:var(--glass);font-weight:700;font-size:.85rem;color:var(--c1);
-  transition:border-color .15s,box-shadow .15s}
-.gv-mobi:hover{border-color:var(--c1);box-shadow:0 0 0 3px var(--cg)}
-.gv-mobi:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
 .gv-bos{grid-column:1/-1}
 .gv-not{margin:18px 0 0;padding:12px 16px;border:1px dashed var(--line2);border-radius:12px;color:var(--mute);font-size:.9rem}
 
 @media (max-width:760px){.gv-grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.gv-k{transition:none}.gv-k:hover{transform:none}}
+
+/* adım adım tarif */
+.gv-adim{margin:0;padding-left:20px;color:var(--ink);font-size:.92rem;line-height:1.5}
+.gv-adim li{margin:3px 0}
+.gv-adim li::marker{color:var(--c1);font-weight:800}
+
+/* kullanılacak mobiler */
+.gv-mbas{margin:6px 0 0;font:800 .78rem "Bricolage Grotesque",Manrope,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.gv-ml{display:flex;flex-wrap:wrap;gap:8px}
+.gv-mobi{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;min-width:0;max-width:100%;padding:6px 12px 6px 6px;
+  border:1px solid var(--line2);border-radius:12px;background:var(--glass);transition:border-color .15s,box-shadow .15s}
+.gv-mobi:hover{border-color:var(--c1);box-shadow:0 0 0 3px var(--cg)}
+.gv-mobi:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+.gv-mr{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:9px;background:var(--tile);overflow:hidden}
+.gv-mr:empty{display:none}
+.gv-mr img{max-width:44px;max-height:44px;image-rendering:pixelated}
+.gv-mm{display:flex;flex-direction:column;min-width:0}
+.gv-mm b{font-weight:700;font-size:.9rem;line-height:1.25;overflow-wrap:anywhere}
+.gv-mm small{color:var(--mute);font:600 .72rem ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.gv-ipucu{margin:0;color:var(--mute);font-size:.78rem}
+
+/* sekme çubuğu: 8 sekme tek satıra sığsın diye masaüstünde biraz daha dar */
+@media (min-width:701px){.modes .tg{padding:0 14px}.modes .tg::before{margin-right:7px}}
