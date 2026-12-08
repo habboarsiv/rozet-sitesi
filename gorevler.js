@@ -1,51 +1,73 @@
 /* Habbo Arşiv - Günlük görev listesi (veri dosyası).
-   Yeni görev eklemek için listeye, virgülle ayırarak yeni bir { ... } bloğu ekleyin.
+   Yeni görev eklemek için listenin sonuna (son görevin arkasına virgül koyarak) yeni bir { ... } bloğu ekleyin.
    ad     : görevin adı (Habbo'da göründüğü gibi)
    ikon   : kartta görünen küçük resim (bir emoji)
+   tur    : filtre grubu: Hayvanlar, Mobiler, Oturma ve yürüme, Dans ve hareket, Sohbet ve oda, Mağaza
    nasil  : görevin kısa tarifi
    adimlar: adım adım yapılışı (her biri tırnak içinde, virgülle ayrılmış)
-   mobi   : (isteğe bağlı) görevde kullanılan mobiler. Her biri { ad: "Mobi adı", kod: "mobi_kodu", r: sürüm numarası }
-            kod ve r, Mobiler sekmesindeki mobi kartında / mobiler.js dosyasında yazar.
+   mobi   : (isteğe bağlı) görevde kullanılan mobiler: { ad: "Mobi adı", kod: "mobi_kodu", r: sürüm numarası }
+            kod ve r değerleri mobiler.js dosyasında yazar.
    ara    : (isteğe bağlı) mobiye tıklayınca Mobiler sekmesinde aranacak yazı. Yazılmazsa mobinin adı aranır. */
 var GOREVLER = [
-  { ad: "Vitamin C Avı!", ikon: "🍊",
-    nasil: "Portakal varili mobisini kullan.",
-    adimlar: ["Portakal varili mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Portakal varili mobisine tıkla ve kullan."],
-    mobi: [{ ad: "Portakal varili", kod: "pirate_barrel2", r: 56737 }] },
-
-  { ad: "Vitamin A Avı!", ikon: "🥕",
-    nasil: "Buzdolabı mobisini kullanarak bir havuç al.",
-    adimlar: ["Buzdolabı mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Buzdolabına tıkla ve kullan.", "Buzdolabından havuç al."],
-    mobi: [{ ad: "Koyu Pura Buzdolabı", kod: "purablk_c16_fridge", r: 61856 }] },
-
-  { ad: "Dans Partisi Ver!", ikon: "💃",
-    nasil: "Odanda 2 arkadaşınla ya da 2 botla birlikte dans et.",
-    adimlar: ["Kendi odana gir.", "Odana 2 arkadaşını çağır. Arkadaşın yoksa odana 2 bot yerleştir.", "Siz de, arkadaşların ya da botlar da aynı anda dans etsin."],
-    mobi: [] },
-
-  { ad: "Tekne Turu!", ikon: "🚣",
-    nasil: "Şişme bot mobisine tıkla.",
-    adimlar: ["Şişme bot mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Şişme bot mobisine tıkla."],
-    mobi: [{ ad: "Pembe Şişme Bot", kod: "bw_boat_p", r: 48082 }, { ad: "Sarı Şişme Bot", kod: "bw_boat", r: 48082 }, { ad: "Yeşil Şişme Bot", kod: "bw_boat_g", r: 48082 }],
-    ara: "Şişme Bot" },
-
-  { ad: "Mutlu Saatler!", ikon: "🥤",
-    nasil: "Soğutucu mobisine çift tıkla.",
-    adimlar: ["Soğutucu mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Soğutucu mobisine çift tıkla."],
-    mobi: [{ ad: "Soğutucu", kod: "summer_icebox", r: 48082 }] },
-
-  { ad: "Erimeden Tadını Çıkar", ikon: "🍦",
-    nasil: "Kömür dondurma standı mobisini kullan ve bir dondurma al.",
-    adimlar: ["Kömür dondurma standı mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Kömür dondurma standını kullan.", "Bir dondurma al."],
-    mobi: [{ ad: "Kömür dondurma standı", kod: "fest_c19_coalicecream", r: 64917 }] },
-
-  { ad: "Smoothie Keyfi", ikon: "🍌",
-    nasil: "Muzlu içecek makinesi mobisini kullanarak bir içecek al.",
-    adimlar: ["Muzlu içecek makinesi mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Muzlu içecek makinesini kullan.", "Bir içecek al."],
-    mobi: [{ ad: "Muzlu İçecek Makinesi", kod: "lm_bananadrink", r: 53176 }] },
-
-  { ad: "Sıcak Bir İçecek Zamanı", ikon: "☕",
-    nasil: "Espresso makinesi mobisini kullanarak bir espresso al.",
-    adimlar: ["Espresso makinesi mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Espresso makinesini kullan.", "Bir espresso al."],
-    mobi: [{ ad: "Espresso Makinesi", kod: "hc2_coffee", r: 45512 }] }
+  { "ad": "Vitamin C Avı!", "ikon": "🍊", "tur": "Mobiler", "nasil": "Portakal varili mobisini kullan.", "adimlar": ["Portakal varili mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Portakal varili mobisine tıkla ve kullan."], "mobi": [{"ad": "Portakal varili", "kod": "pirate_barrel2", "r": 56737}]},
+  { "ad": "Vitamin A Avı!", "ikon": "🥕", "tur": "Mobiler", "nasil": "Buzdolabı mobisini kullanarak bir havuç al.", "adimlar": ["Buzdolabı mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Buzdolabına tıkla ve kullan.", "Buzdolabından havuç al."], "mobi": [{"ad": "Koyu Pura Buzdolabı", "kod": "purablk_c16_fridge", "r": 61856}]},
+  { "ad": "Dans Partisi Ver!", "ikon": "💃", "tur": "Dans ve hareket", "nasil": "Odanda 2 arkadaşınla ya da 2 botla birlikte dans et.", "adimlar": ["Kendi odana gir.", "Odana 2 arkadaşını çağır. Arkadaşın yoksa odana 2 bot yerleştir.", "Siz de, arkadaşların ya da botlar da aynı anda dans etsin."], "mobi": []},
+  { "ad": "Tekne Turu!", "ikon": "🚣", "tur": "Mobiler", "nasil": "Şişme bot mobisine tıkla.", "adimlar": ["Şişme bot mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Şişme bot mobisine tıkla."], "mobi": [{"ad": "Pembe Şişme Bot", "kod": "bw_boat_p", "r": 48082}, {"ad": "Sarı Şişme Bot", "kod": "bw_boat", "r": 48082}, {"ad": "Yeşil Şişme Bot", "kod": "bw_boat_g", "r": 48082}], "ara": "Şişme Bot"},
+  { "ad": "Mutlu Saatler!", "ikon": "🥤", "tur": "Mobiler", "nasil": "Soğutucu mobisine çift tıkla.", "adimlar": ["Soğutucu mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Soğutucu mobisine çift tıkla."], "mobi": [{"ad": "Soğutucu", "kod": "summer_icebox", "r": 48082}]},
+  { "ad": "Erimeden Tadını Çıkar", "ikon": "🍦", "tur": "Mobiler", "nasil": "Kömür dondurma standı mobisini kullan ve bir dondurma al.", "adimlar": ["Kömür dondurma standı mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Kömür dondurma standını kullan.", "Bir dondurma al."], "mobi": [{"ad": "Kömür dondurma standı", "kod": "fest_c19_coalicecream", "r": 64917}]},
+  { "ad": "Smoothie Keyfi", "ikon": "🍌", "tur": "Mobiler", "nasil": "Muzlu içecek makinesi mobisini kullanarak bir içecek al.", "adimlar": ["Muzlu içecek makinesi mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Muzlu içecek makinesini kullan.", "Bir içecek al."], "mobi": [{"ad": "Muzlu İçecek Makinesi", "kod": "lm_bananadrink", "r": 53176}]},
+  { "ad": "Sıcak Bir İçecek Zamanı", "ikon": "☕", "tur": "Mobiler", "nasil": "Espresso makinesi mobisini kullanarak bir espresso al.", "adimlar": ["Espresso makinesi mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Espresso makinesini kullan.", "Bir espresso al."], "mobi": [{"ad": "Espresso Makinesi", "kod": "hc2_coffee", "r": 45512}]},
+  { "ad": "Bir Köpeğin Yardıma İhtiyacı Var!", "ikon": "🐶", "tur": "Hayvanlar", "nasil": "Köpeğe tıkla.", "adimlar": ["Köpeği bul.", "Köpeğe tıkla."], "mobi": []},
+  { "ad": "Kuş Gözlemi", "ikon": "🐤", "tur": "Hayvanlar", "nasil": "Civcive tıkla.", "adimlar": ["Civcivi bul.", "Civcive tıkla."], "mobi": []},
+  { "ad": "Ayı Devriyesi", "ikon": "🐻", "tur": "Hayvanlar", "nasil": "Ayıya tıkla.", "adimlar": ["Ayıyı bul.", "Ayıya tıkla."], "mobi": []},
+  { "ad": "Aslanın Peşinde", "ikon": "🦁", "tur": "Hayvanlar", "nasil": "Aslana tıkla.", "adimlar": ["Aslanı bul.", "Aslana tıkla."], "mobi": []},
+  { "ad": "Yemeğim Nerede!", "ikon": "🐱", "tur": "Hayvanlar", "nasil": "Kediye tıkla.", "adimlar": ["Kediyi bul.", "Kediye tıkla."], "mobi": []},
+  { "ad": "Nadir Kurbağa Alarmı", "ikon": "🐸", "tur": "Hayvanlar", "nasil": "Kurbağaya tıkla.", "adimlar": ["Kurbağayı bul.", "Kurbağaya tıkla."], "mobi": []},
+  { "ad": "Ben Örümcek", "ikon": "🕷️", "tur": "Hayvanlar", "nasil": "Örümceğe tıkla.", "adimlar": ["Örümceği bul.", "Örümceğe tıkla."], "mobi": []},
+  { "ad": "Boynuzlu Adalet", "ikon": "🦏", "tur": "Hayvanlar", "nasil": "Gergedana tıkla.", "adimlar": ["Gergedanı bul.", "Gergedana tıkla."], "mobi": []},
+  { "ad": "Yaramazlar!", "ikon": "🐕", "tur": "Hayvanlar", "nasil": "Teriyere tıkla.", "adimlar": ["Teriyeri bul.", "Teriyere tıkla."], "mobi": []},
+  { "ad": "Kıpırdama!", "ikon": "🐊", "tur": "Hayvanlar", "nasil": "Timsaha tıkla.", "adimlar": ["Timsahı bul.", "Timsaha tıkla."], "mobi": []},
+  { "ad": "Yaban Domuzu Avı", "ikon": "🐗", "tur": "Hayvanlar", "nasil": "Domuza tıkla.", "adimlar": ["Domuzu bul.", "Domuza tıkla."], "mobi": []},
+  { "ad": "Ejderha Avı", "ikon": "🐉", "tur": "Hayvanlar", "nasil": "Ejderhaya tıkla.", "adimlar": ["Ejderhayı bul.", "Ejderhaya tıkla."], "mobi": []},
+  { "ad": "Gıdıklama Zamanı!", "ikon": "🐾", "tur": "Hayvanlar", "nasil": "Bir hayvanı 3 kez kaşı.", "adimlar": ["Bir hayvanı bul.", "Hayvanı 3 kez kaşı."], "mobi": []},
+  { "ad": "Meyve Suyu İç!", "ikon": "🧃", "tur": "Mobiler", "nasil": "İçecek kulesini kullan.", "adimlar": ["İçecek kulesi mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "İçecek kulesini kullan."], "mobi": [{"ad": "İçecek Kulesi", "kod": "tray_glasstower", "r": 56746}]},
+  { "ad": "Büyük Ekran Avı", "ikon": "🎬", "tur": "Mobiler", "nasil": "Film ekranı mobisine çift tıkla.", "adimlar": ["Film ekranı mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Film ekranı mobisine çift tıkla."], "mobi": [{"ad": "Film Ekranı", "kod": "cine_screen", "r": 56746}]},
+  { "ad": "Gizemli Eserler", "ikon": "🗿", "tur": "Mobiler", "nasil": "Obsidiyen Dikilitaş mobisine çift tıkla.", "adimlar": ["Obsidiyen Dikilitaş mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Obsidiyen Dikilitaş mobisine çift tıkla."], "mobi": [{"ad": "Obsidiyen Dikilitaş", "kod": "anc_trophy_obsidian", "r": 56737}]},
+  { "ad": "Kale'nin Şövalyesi", "ikon": "🏰", "tur": "Mobiler", "nasil": "Kum kalesi kulesi mobisine çift tıkla.", "adimlar": ["Kum kalesi kulesi mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Kum kalesi kulesi mobisine çift tıkla."], "mobi": [{"ad": "Kum Kalesi Kulesi", "kod": "sand_cstl_twr", "r": 45508}]},
+  { "ad": "Raydan Çıktı!", "ikon": "🛹", "tur": "Mobiler", "nasil": "Kaykay rayı mobisine çift tıkla.", "adimlar": ["Kaykay rayı mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Kaykay rayı mobisine çift tıkla."], "mobi": [{"ad": "Kaykay Rayı", "kod": "sb_rail", "r": 56746}]},
+  { "ad": "Rampaya Çık", "ikon": "🛹", "tur": "Mobiler", "nasil": "Kaykay rampası mobisine çift tıkla.", "adimlar": ["Kaykay rampası mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Kaykay rampası mobisine çift tıkla."], "mobi": [{"ad": "Kaykay Rampası", "kod": "sb_ramp", "r": 56746}]},
+  { "ad": "YEMEK!", "ikon": "🍖", "tur": "Mobiler", "nasil": "Barbekü mobisine çift tıkla.", "adimlar": ["Barbekü mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Barbekü mobisine çift tıkla."], "mobi": [{"ad": "Mavi Barbekü", "kod": "summer_grill*1", "r": 45508}, {"ad": "Kırmızı Barbekü", "kod": "summer_grill*2", "r": 45508}, {"ad": "Yeşil Barbekü", "kod": "summer_grill*3", "r": 45508}, {"ad": "Sarı Barbekü", "kod": "summer_grill*4", "r": 45508}], "ara": "Barbekü"},
+  { "ad": "Doğal Kaynak", "ikon": "💦", "tur": "Mobiler", "nasil": "Tiki şelalesi mobisine çift tıkla.", "adimlar": ["Tiki şelalesi mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Tiki şelalesi mobisine çift tıkla."], "mobi": [{"ad": "Tiki Şelalesi", "kod": "tiki_waterfall", "r": 56746}]},
+  { "ad": "Duş Zamanı", "ikon": "🚿", "tur": "Mobiler", "nasil": "Bir duş mobisine çift tıkla.", "adimlar": ["Duş mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Duş mobisine çift tıkla."], "mobi": [{"ad": "Akik Duş", "kod": "bathroom_shower3", "r": 54386}, {"ad": "Plaj Duşu", "kod": "bw_shower", "r": 48082}]},
+  { "ad": "Hey DJ!", "ikon": "🎧", "tur": "Mobiler", "nasil": "DJ masası mobisine çift tıkla.", "adimlar": ["DJ masası mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "DJ masası mobisine çift tıkla."], "mobi": [{"ad": "DJ Masası", "kod": "party_djtable", "r": 48082}]},
+  { "ad": "Futbol Kahramanı", "ikon": "⚽", "tur": "Mobiler", "nasil": "Oyun topu mobisine 10 kez çift tıkla.", "adimlar": ["Oyun topu mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Oyun topu mobisine 10 kez çift tıkla."], "mobi": [{"ad": "Oyun Topu", "kod": "fball_ball", "r": 48082}]},
+  { "ad": "Sıcak Noktalar", "ikon": "⛱️", "tur": "Mobiler", "nasil": "Şemsiyeye çift tıkla.", "adimlar": ["Şemsiye mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Şemsiye mobisine çift tıkla."], "mobi": [{"ad": "Pembe Festival Şemsiyesi", "kod": "fest_c19_parasol1", "r": 64917}, {"ad": "Mor Festival Şemsiyesi", "kod": "fest_c19_parasol3", "r": 64917}], "ara": "Festival Şemsiyesi"},
+  { "ad": "Hadi Maça!", "ikon": "🏐", "tur": "Mobiler", "nasil": "Plaj topu mobisine çift tıkla.", "adimlar": ["Plaj topu mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Plaj topu mobisine çift tıkla."], "mobi": [{"ad": "Plaj Topu", "kod": "bw_bball", "r": 48082}]},
+  { "ad": "Köpekbalıkları Nerede?", "ikon": "🦈", "tur": "Mobiler", "nasil": "Köpek balığı yüzgeci mobisine çift tıkla.", "adimlar": ["Köpek balığı yüzgeci mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Köpek balığı yüzgeci mobisine çift tıkla."], "mobi": [{"ad": "Köpek Balığı Yüzgeci", "kod": "bw_fin", "r": 52046}]},
+  { "ad": "Kabuk Peşinde!", "ikon": "🐚", "tur": "Mobiler", "nasil": "Deniz kabukları mobisine çift tıkla.", "adimlar": ["Deniz kabukları mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Deniz kabukları mobisine çift tıkla."], "mobi": [{"ad": "Deniz Kabukları", "kod": "coralking_c18_clamshell2", "r": 64132}, {"ad": "Kum Rengi Sarmal Deniz Kabuğu", "kod": "coralking_c18_closedspiral1", "r": 64132}, {"ad": "Akuamarin Sarmal Deniz Kabuğu", "kod": "coralking_c18_closedspiral2", "r": 64132}], "ara": "Deniz Kabuk"},
+  { "ad": "Piknik Keyfi", "ikon": "🧺", "tur": "Mobiler", "nasil": "Piknik sepeti mobisine çift tıkla.", "adimlar": ["Piknik sepeti mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Piknik sepeti mobisine çift tıkla."], "mobi": [{"ad": "Piknik Sepeti", "kod": "picnic_basket", "r": 48082}]},
+  { "ad": "Bu ne işe yarar?", "ikon": "🤔", "tur": "Mobiler", "nasil": "Odanda bulunan bir mobiye çift tıkla.", "adimlar": ["Kendi odana gir.", "Odandaki herhangi bir mobiye çift tıkla."], "mobi": []},
+  { "ad": "Havadan Geldi", "ikon": "✨", "tur": "Mobiler", "nasil": "3 kez bir ışınlayıcı kullan.", "adimlar": ["Bir ışınlayıcı mobisinin bulunduğu odaya gir ya da mobiyi kendi odana koy.", "Işınlayıcıyı 3 kez kullan."], "mobi": []},
+  { "ad": "Rahatına Bak!", "ikon": "🛏️", "tur": "Oturma ve yürüme", "nasil": "Görev tamamlanana kadar yatakta uzan.", "adimlar": ["Yatak mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Yatağa tıkla ve uzan.", "Görev tamamlanana kadar yatakta kal."], "mobi": [{"ad": "Tek Kişilik Yatak", "kod": "bed_armas_one", "r": 49500}, {"ad": "Öğrenci Yurdu Yatağı", "kod": "uni_bed", "r": 56746}], "ara": "Yatak"},
+  { "ad": "Otur", "ikon": "💺", "tur": "Oturma ve yürüme", "nasil": "Görev tamamlanana kadar tasarım sandalyesinde otur.", "adimlar": ["Tasarım sandalyesi mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Sandalyeye otur.", "Görev tamamlanana kadar sandalyede kal."], "mobi": [{"ad": "Siyah Tasarım Sandalyesi", "kod": "runway_chair_1", "r": 56746}, {"ad": "Pembe Tasarım Sandalyesi", "kod": "runway_chair_2", "r": 56746}], "ara": "Tasarım Sandalyesi"},
+  { "ad": "Burası Dolu mu?", "ikon": "🪑", "tur": "Oturma ve yürüme", "nasil": "Görev tamamlanana kadar bubblejuice sandalyesinde otur.", "adimlar": ["Bubblejuice sandalyesi mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Sandalyeye otur.", "Görev tamamlanana kadar sandalyede kal."], "mobi": [{"ad": "Bubblejuice Sandalyesi", "kod": "bubblejuice_c21_chair", "r": 66896}]},
+  { "ad": "Orman Keşfi", "ikon": "🌿", "tur": "Oturma ve yürüme", "nasil": "Orman yaprağı parçası mobisinin üzerinde görev tamamlanana kadar yürü.", "adimlar": ["Orman yaprağı parçası mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Mobinin üzerinde yürü.", "Görev tamamlanana kadar mobinin üzerinde yürümeye devam et."], "mobi": [{"ad": "Orman yaprağı parçası", "kod": "anc_jngl_patch", "r": 56746}]},
+  { "ad": "Bu Yolda Yürü", "ikon": "🚶", "tur": "Oturma ve yürüme", "nasil": "Görev tamamlanana kadar kaldırım mobisinin üzerinde yürü.", "adimlar": ["Kaldırım mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Mobinin üzerinde yürü.", "Görev tamamlanana kadar mobinin üzerinde yürümeye devam et."], "mobi": [{"ad": "Kaldırım", "kod": "urban_sidewalk", "r": 56746}]},
+  { "ad": "Bulvar Pateni", "ikon": "🛼", "tur": "Oturma ve yürüme", "nasil": "Kaykay efektini kullanıp beton bölme mobisi üzerinde yürü.", "adimlar": ["Beton bölme mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Kaykay efektini kullan.", "Beton bölme mobisinin üzerinde yürü."], "mobi": [{"ad": "Beton Bölme", "kod": "sb_tile", "r": 56746}]},
+  { "ad": "Kaymaya Devam", "ikon": "⛸️", "tur": "Oturma ve yürüme", "nasil": "Paten alanı mobisi üzerinde yürü.", "adimlar": ["Paten alanı mobisinin bulunduğu bir odaya gir ya da mobiyi kendi odana koy.", "Paten alanı mobisinin üzerinde yürü."], "mobi": [{"ad": "Paten Alanı", "kod": "val11_floor", "r": 52046}]},
+  { "ad": "Hareketlerini Göster!", "ikon": "🕺", "tur": "Dans ve hareket", "nasil": "14 kez dans et butonuna bas.", "adimlar": ["Bir odaya gir.", "Dans et butonuna 14 kez bas."], "mobi": []},
+  { "ad": "Dans Et, Dans Et!", "ikon": "🎶", "tur": "Dans ve hareket", "nasil": "Görev tamamlanana kadar dans et.", "adimlar": ["Bir odaya gir.", "Dans et ve görev tamamlanana kadar dansa devam et."], "mobi": []},
+  { "ad": "Selam Vermek Güzel Bir Şey!", "ikon": "👋", "tur": "Dans ve hareket", "nasil": "7 kez el salla ya da o/ komutunu kullan.", "adimlar": ["Bir odaya gir.", "El sallama hareketini 7 kez yap ya da sohbete 7 kez o/ yaz."], "mobi": []},
+  { "ad": "Birine 10 ver!", "ikon": "🔟", "tur": "Sohbet ve oda", "nasil": "10 yazılı tabelayı kullan ya da :sign 10 komutunu kullan.", "adimlar": ["Bir odaya gir.", "10 yazılı tabelayı kullan ya da sohbete :sign 10 yaz."], "mobi": []},
+  { "ad": "Sohbet Et!", "ikon": "💬", "tur": "Sohbet ve oda", "nasil": "Bir odada 25 kez mesaj gönder.", "adimlar": ["Bir odaya gir.", "Sohbete toplam 25 mesaj yaz."], "mobi": []},
+  { "ad": "Kendine Dön", "ikon": "📝", "tur": "Sohbet ve oda", "nasil": "Mottonu güncelle.", "adimlar": ["Profilini ya da ayarlarını aç.", "Mottonu değiştir ve kaydet."], "mobi": []},
+  { "ad": "Yeniden Dekore Et!", "ikon": "🔄", "tur": "Sohbet ve oda", "nasil": "Bir mobiyi 10 kez bir yere taşı.", "adimlar": ["Kendi odana gir.", "Bir mobiyi 10 kez başka bir yere taşı."], "mobi": []},
+  { "ad": "Dekorasyon Zamanı!", "ikon": "🖼️", "tur": "Sohbet ve oda", "nasil": "Odana 10 kez eşya yerleştir.", "adimlar": ["Kendi odana gir.", "Envanterinden odana 10 kez eşya yerleştir."], "mobi": []},
+  { "ad": "Sırt Çantalı Gezginlerin Keyfi", "ikon": "🎒", "tur": "Sohbet ve oda", "nasil": "Oda gezgininden birkaç oda gez.", "adimlar": ["Oda gezginini aç.", "Oda gezgininden birkaç odaya gir."], "mobi": []},
+  { "ad": "Yeni Tanışmalar", "ikon": "🤝", "tur": "Sohbet ve oda", "nasil": "3 oyuncuya arkadaşlık isteği gönder.", "adimlar": ["Odada bulunan oyuncuları bul.", "3 oyuncuya arkadaşlık isteği gönder."], "mobi": []},
+  { "ad": "Elmas Yağmuru", "ikon": "💎", "tur": "Mağaza", "nasil": "Oyun içi mağazada 50 elmas harca.", "adimlar": ["Oyun içi mağazayı (kataloğu) aç.", "Toplam 50 elmas harca."], "mobi": []},
+  { "ad": "Katalog Çılgınlığı!", "ikon": "🛒", "tur": "Mağaza", "nasil": "Oyun içi mağazada 5 ya da 7 kredi harca.", "adimlar": ["Oyun içi mağazayı (kataloğu) aç.", "Görevde yazan miktarda (5 ya da 7) kredi harca."], "mobi": []},
+  { "ad": "Ducket Dash!", "ikon": "🦆", "tur": "Mağaza", "nasil": "Oyun içi mağazada 100 ördek (ducket) harca.", "adimlar": ["Oyun içi mağazayı (kataloğu) aç.", "Toplam 100 ördek harca."], "mobi": []},
+  { "ad": "Süper Kaykaycı!", "ikon": "🛹", "tur": "Mağaza", "nasil": "Oyun içi mağazadan kaykay efekti satın al ve kullan.", "adimlar": ["Oyun içi mağazayı (kataloğu) aç.", "Kaykay efektini satın al.", "Satın aldığın efekti kullan."], "mobi": []},
+  { "ad": "Aşkı Hisset", "ikon": "💘", "tur": "Mağaza", "nasil": "Mağazadan Aşk Kuşları adlı efekti satın al ve kullan.", "adimlar": ["Oyun içi mağazayı (kataloğu) aç.", "Aşk Kuşları efektini satın al.", "Satın aldığın efekti kullan."], "mobi": []}
 ];

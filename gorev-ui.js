@@ -6,6 +6,7 @@
 
   let kuruldu = false;
   const UI = {};
+  let tur = "";   // seçili grup ("" = hepsi)
 
   const el = (tag, cls, txt) => {
     const e = document.createElement(tag);
@@ -38,7 +39,7 @@
     if (m.kod && m.r) {
       const im = new Image();
       im.alt = ""; im.loading = "lazy";
-      im.src = "https://images.habbo.com/dcr/hof_furni/" + m.r + "/" + m.kod + "_icon.png";
+      im.src = "https://images.habbo.com/dcr/hof_furni/" + m.r + "/" + m.kod.replace(/\*/g, "_") + "_icon.png";
       im.onerror = () => { im.remove(); };
       kap.appendChild(im);
     }
@@ -77,8 +78,9 @@
   function ciz() {
     const liste = typeof GOREVLER !== "undefined" ? GOREVLER : [];
     const q = kucult(UI.q.value).trim();
-    const sonuc = liste.filter(g => !q || kucult(g.ad + " " + g.nasil + " " + (g.mobi || []).map(m => m.ad).join(" ")).includes(q));
-    UI.say.textContent = sonuc.length.toLocaleString("tr-TR") + " görev" + (q ? " bulundu" : "");
+    const sonuc = liste.filter(g => (!tur || g.tur === tur) && (!q || kucult(g.ad + " " + g.nasil + " " + (g.mobi || []).map(m => m.ad).join(" ")).includes(q)));
+    UI.turler.querySelectorAll(".gv-tur").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === tur)));
+    UI.say.textContent = sonuc.length.toLocaleString("tr-TR") + " görev" + (q || tur ? " bulundu" : "");
     UI.grid.innerHTML = "";
     if (!liste.length) {
       UI.grid.appendChild(el("p", "empty gv-bos", "Görev listesi bulunamadı. gorevler.js dosyasının yüklendiğinden emin olun."));
@@ -104,10 +106,19 @@
     q.autocomplete = "off"; q.spellcheck = false;
     tools.appendChild(q);
     UI.q = q;
+    const liste = typeof GOREVLER !== "undefined" ? GOREVLER : [];
+    const sayilar = {}, sira = [];
+    liste.forEach(g => { if (g.tur) { if (!sayilar[g.tur]) { sayilar[g.tur] = 0; sira.push(g.tur); } sayilar[g.tur]++; } });
+    UI.turler = el("div", "gv-turler"); UI.turler.setAttribute("role", "group"); UI.turler.setAttribute("aria-label", "Görev grubu");
+    [["", "Tümü", liste.length]].concat(sira.map(t => [t, t, sayilar[t]])).forEach(x => {
+      const b = el("button", "gv-tur", x[1] + " (" + x[2].toLocaleString("tr-TR") + ")"); b.type = "button"; b.dataset.t = x[0];
+      b.onclick = () => { tur = x[0]; ciz(); };
+      UI.turler.appendChild(b);
+    });
     UI.say = el("p", "gv-say"); UI.say.setAttribute("aria-live", "polite");
     UI.grid = el("div", "gv-grid");
     const not = el("p", "gv-not", "Burada olmayan bir görev mi geldi? Eksik görevleri yakında ekleyeceğiz.");
-    kok.append(bas, tools, UI.say, UI.grid, not);
+    kok.append(bas, tools, UI.turler, UI.say, UI.grid, not);
     let tm;
     q.oninput = () => { clearTimeout(tm); tm = setTimeout(ciz, 120); };
     return true;
