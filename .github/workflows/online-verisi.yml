@@ -1,0 +1,35 @@
+name: Online verisi
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # 10 dakikada bir (GitHub bazen birkaç dakika geciktirir)
+  workflow_dispatch:           # Actions sekmesinden elle de çalıştırılabilir
+
+permissions:
+  contents: write
+
+concurrency:
+  group: online-verisi
+  cancel-in-progress: false
+
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sayıları çek
+        run: python online_cek.py
+      - name: Kaydet
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add online_veri.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Otomatik güncelleme: çevrimiçi sayıları"
+          for i in 1 2 3; do
+            git pull --rebase && git push && break
+            sleep 5
+          done
