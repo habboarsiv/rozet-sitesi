@@ -1,6 +1,6 @@
 /* Sanatçılar sekmesi. Veri: sanatci_veri.js (HabboTravel izniyle) */
 (function(){
-  var kuruldu=false,sinir=60,adlar={},kok,liste,ara,otel,sira,daha,pencere;
+  var kuruldu=false,sinir=48,adlar={},kodlar={},kok,liste,ara,otel,sira,daha,pencere;
   var OTEL={tr:"habbo.com.tr",com:"habbo.com",br:"habbo.com.br",de:"habbo.de",es:"habbo.es",fr:"habbo.fr",it:"habbo.it",nl:"habbo.nl",fi:"habbo.fi"};
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
   function rozet(k){
@@ -8,40 +8,65 @@
     i.loading="lazy";i.alt=k;i.title=(adlar[k]||k)+" ("+k+")";i.src=y+".png";
     i.onerror=function(){i.onerror=null;i.src=y+".gif"};return i;
   }
+  function sahne(a){
+    var s=el("span","sn-sahne"),f=el("img","sn-fircasi"),av=el("img","sn-avatar");
+    f.src="salincak.png";f.alt="";f.loading="lazy";av.alt="";av.loading="lazy";
+    av.src="https://www.habbo.com/habbo-imaging/avatarimage?figure="+encodeURIComponent(a.figur)+"&direction=2&head_direction=3&action=sit&gesture=sml&size=l";
+    s.append(f,av);return s;
+  }
+  function veri(k){return kodlar[k]||{code:k,name:k,desc:"",hotels:[],t:""}}
+  function enYeni(a){return a.rozetler.reduce(function(m,k){var t=veri(k).t||"";return t>m?t:m},"")}
+  function rozetKarti(b){
+    var k=el("button","sn-rk"),g=el("i");k.type="button";g.appendChild(rozet(b.code));
+    k.append(g,el("b","",b.name),el("small","",b.code));
+    k.onclick=function(){item(b).click()}; // sitenin kendi rozet bilgi penceresi (açıklama, tarih, oteller, sahipler)
+    return k;
+  }
   function ac(a){
-    var r=el("div","sn-roz"),kapat=el("button","sn-dugme","Kapat");
-    a.rozetler.forEach(function(k){r.appendChild(rozet(k))});
-    kapat.type="button";kapat.onclick=function(){pencere.close()};
-    pencere.replaceChildren(el("h2","",a.ad),el("p","sn-not",(OTEL[a.otel]||a.otel)+", "+a.sayi+" rozet"),r,kapat);
-    pencere.showModal();
+    var bas=el("div","sn-bas"),yazi=el("div"),bul=el("input"),izgara=el("div","sn-roz"),daha=el("button","sn-dugme","Daha fazla rozet"),kapat=el("button","sn-dugme","Kapat"),n=60;
+    var tum=a.rozetler.map(veri).sort(function(x,y){return (y.t||"").localeCompare(x.t||"")});
+    yazi.append(el("h2","",a.ad),el("p","sn-alt",(OTEL[a.otel]||a.otel)+" · "+a.sayi+" rozet"));
+    if(enYeni(a))yazi.appendChild(el("span","sn-etiket","En yeni rozeti: "+tarih(enYeni(a))));
+    bas.append(sahne(a),yazi);
+    bul.type="search";bul.placeholder="Bu sanatçının rozetlerinde ara";bul.setAttribute("aria-label",bul.placeholder);
+    daha.type=kapat.type="button";
+    function diz(){
+      var q=bul.value.toLocaleLowerCase("tr"),l=tum.filter(function(b){return (b.name+" "+b.code).toLocaleLowerCase("tr").indexOf(q)>=0});
+      izgara.replaceChildren.apply(izgara,l.slice(0,n).map(rozetKarti));
+      if(!l.length)izgara.textContent="Rozet bulunamadı.";
+      daha.hidden=l.length<=n;
+    }
+    bul.oninput=function(){n=60;diz()};daha.onclick=function(){n+=60;diz()};kapat.onclick=function(){pencere.close()};
+    pencere.replaceChildren(bas,bul,izgara,daha,kapat);diz();pencere.showModal();pencere.scrollTop=0;
   }
   function ciz(){
     var q=ara.value.toLocaleLowerCase("tr"),o=otel.value;
     var l=SANATCILAR.filter(function(a){return (!o||a.otel===o)&&a.ad.toLocaleLowerCase("tr").indexOf(q)>=0});
-    l.sort(sira.value==="ad"?function(a,b){return a.ad.localeCompare(b.ad,"tr")}:function(a,b){return b.sayi-a.sayi});
+    l.sort(sira.value==="yeni"?function(a,b){return enYeni(b).localeCompare(enYeni(a))}:sira.value==="ad"?function(a,b){return a.ad.localeCompare(b.ad,"tr")}:function(a,b){return b.sayi-a.sayi});
     liste.replaceChildren();
     l.slice(0,sinir).forEach(function(a){
-      var k=el("button","sn-kart"),av=el("img","sn-avatar"),r=el("span","sn-roz");k.type="button";
-      av.alt="";av.loading="lazy";av.src="https://www.habbo.com/habbo-imaging/avatarimage?figure="+encodeURIComponent(a.figur)+"&direction=2&head_direction=3&gesture=sml&size=m";
-      a.rozetler.slice(0,3).forEach(function(x){r.appendChild(rozet(x))});
-      k.append(av,el("b","",a.ad),el("small","",OTEL[a.otel]||a.otel),el("small","",a.sayi+" rozet"),r);
+      var k=el("button","sn-kart"),uc=el("span","sn-uc"),t=enYeni(a);k.type="button";
+      a.rozetler.slice(0,3).forEach(function(x){var g=el("span");g.appendChild(rozet(x));uc.appendChild(g)});
+      k.append(sahne(a),el("b","",a.ad),el("small","",(OTEL[a.otel]||a.otel)+" · "+a.sayi+" rozet"));
+      if(t)k.appendChild(el("span","sn-etiket","En yeni: "+tarih(t)));
+      k.appendChild(uc);
       k.onclick=function(){ac(a)};liste.appendChild(k);
     });
     if(!l.length)liste.textContent="Sanatçı bulunamadı.";
     daha.hidden=l.length<=sinir;
   }
   function kur(){
-    (window.BADGES||(typeof BADGES!=="undefined"?BADGES:[])).forEach(function(b){adlar[b.code]=b.name});
+    (window.BADGES||(typeof BADGES!=="undefined"?BADGES:[])).forEach(function(b){adlar[b.code]=b.name;kodlar[b.code]=b});
     var arac=el("div","sn-arac"),not=el("p","sn-not","Sanatçı verileri izinle alınmıştır: "),a=el("a","","HabboTravel");
     a.href="https://www.habbotravel.com/artists/";a.target="_blank";a.rel="noopener";not.appendChild(a);
     ara=el("input");ara.type="search";ara.placeholder="Sanatçı ara";ara.setAttribute("aria-label","Sanatçı ara");
     otel=el("select");otel.setAttribute("aria-label","Otel");otel.add(new Option("Tüm oteller",""));
     Object.keys(OTEL).forEach(function(k){otel.add(new Option(OTEL[k],k))});
-    sira=el("select");sira.setAttribute("aria-label","Sıralama");sira.add(new Option("En çok rozet","sayi"));sira.add(new Option("Ada göre","ad"));
+    sira=el("select");sira.setAttribute("aria-label","Sıralama");sira.add(new Option("En çok rozet","sayi"));sira.add(new Option("Ada göre","ad"));sira.add(new Option("En yeni rozet","yeni"));
     liste=el("div","sn-liste");daha=el("button","sn-dugme","Daha fazla göster");daha.type="button";
     pencere=el("dialog","sn-pencere");
-    [ara,otel,sira].forEach(function(x){x.oninput=function(){sinir=60;ciz()}});
-    daha.onclick=function(){sinir+=60;ciz()};
+    [ara,otel,sira].forEach(function(x){x.oninput=function(){sinir=48;ciz()}});
+    daha.onclick=function(){sinir+=48;ciz()};
     arac.append(ara,otel,sira);kok.replaceChildren(arac,not,liste,daha,pencere);ciz();
   }
   window.SANATCI_UI={ac:function(){
