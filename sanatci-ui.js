@@ -11,7 +11,7 @@
   function sahne(a){
     var s=el("span","sn-sahne"),f=el("img","sn-fircasi"),av=el("img","sn-avatar");
     f.src="salincak.png";f.alt="";f.loading="lazy";av.alt="";av.loading="lazy";
-    av.src="https://www.habbo.com/habbo-imaging/avatarimage?figure="+encodeURIComponent(a.figur)+"&direction=2&head_direction=3&action=sit&gesture=sml&size=l";
+    av.src=(a.figur?"https://www.habbo.com/habbo-imaging/avatarimage?figure="+encodeURIComponent(a.figur):"https://www.habbo.com.tr/habbo-imaging/avatarimage?user="+encodeURIComponent(a.ad))+"&direction=2&head_direction=3&action=sit&gesture=sml&size=l";
     s.append(f,av);return s;
   }
   function veri(k){return kodlar[k]||{code:k,name:k,desc:"",hotels:[],t:""}}
@@ -58,6 +58,13 @@
     if(!l.length)liste.textContent="Sanatçı bulunamadı.";
     daha.hidden=l.length<=sinir;
   }
+  function ekle(){
+    (window.SANATCI_EK||[]).forEach(function(e){
+      var v=SANATCILAR.find(function(a){return a.otel===e.otel&&a.ad.toLowerCase()===e.ad.toLowerCase()});
+      if(!v){v={ad:e.ad,otel:e.otel,figur:"",sayi:0,rozetler:[]};SANATCILAR.push(v)}
+      e.rozetler.forEach(function(k){if(v.rozetler.indexOf(k)<0){v.rozetler.push(k);v.sayi++}});
+    });
+  }
   function kur(){
     (window.BADGES||(typeof BADGES!=="undefined"?BADGES:[])).forEach(function(b){adlar[b.code]=b.name;kodlar[b.code]=b});
     var arac=el("div","sn-arac");
@@ -73,7 +80,10 @@
   }
   window.SANATCI_UI={ac:function(){
     if(kuruldu)return;kuruldu=true;kok=document.getElementById("sns");kok.textContent="Yükleniyor…";
-    var s=document.createElement("script");s.src="sanatci_veri.js";s.onload=kur;
+    var s=document.createElement("script");s.src="sanatci_veri.js";s.onload=function(){
+      var e=document.createElement("script");e.src="sanatci_ek.js";
+      e.onload=function(){ekle();kur()};e.onerror=kur;document.body.appendChild(e);
+    };
     s.onerror=function(){kuruldu=false;kok.textContent="Sanatçılar yüklenemedi, sekmeye tekrar tıkla."};
     document.body.appendChild(s);
   }};
