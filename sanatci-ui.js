@@ -37,7 +37,10 @@
       daha.hidden=l.length<=n;
     }
     bul.oninput=function(){n=60;diz()};daha.onclick=function(){n+=60;diz()};kapat.onclick=function(){pencere.close()};
-    pencere.replaceChildren(bas,bul,izgara,daha,kapat);diz();pencere.showModal();pencere.scrollTop=0;
+    var sag=el("div","sn-sag"),kayan=el("div","sn-kayan");
+    kayan.append(izgara,daha);sag.append(bul,kayan);
+    kapat.className="sn-kapat";kapat.textContent="✕";kapat.setAttribute("aria-label","Kapat");
+    pencere.replaceChildren(bas,sag,kapat);diz();pencere.showModal();kayan.scrollTop=0;pencere.scrollTop=0;
   }
   function ciz(){
     var q=ara.value.toLocaleLowerCase("tr"),o=otel.value;
