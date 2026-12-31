@@ -223,6 +223,7 @@ dialog p{margin:0 20px 12px;color:var(--mute)}
 <link rel="stylesheet" href="foto.css">
 <link rel="stylesheet" href="gorev.css">
 <link rel="stylesheet" href="sanatci.css">
+<link rel="stylesheet" href="piksel.css">
 <link rel="stylesheet" href="oyuncu.css">
 <link rel="stylesheet" href="noel.css">
 <link rel="stylesheet" href="avatar.css">
@@ -246,7 +247,7 @@ dialog p{margin:0 20px 12px;color:var(--mute)}
   </div></div>
 </header>
 <div class="wrap">
-  <div class="seg modes" role="group" aria-label="Bölüm"><button class="tg" id="mR" type="button" aria-pressed="true">Rozetler</button><button class="tg" id="mH" type="button" aria-pressed="false">Haberler</button><button class="tg" id="mP" type="button" aria-pressed="false">Promolar</button><button class="tg" id="mM" type="button" aria-pressed="false">Mobiler</button><button class="tg" id="mO" type="button" aria-pressed="false">Oyuncular</button><button class="tg" id="mF" type="button" aria-pressed="false">Fotoğraflar</button><button class="tg" id="mA" type="button" aria-pressed="false">Avatar</button><button class="tg" id="mG" type="button" aria-pressed="false">Görevler</button><button class="tg" id="mS" type="button" aria-pressed="false">Sanatçılar</button></div>
+  <div class="seg modes" role="group" aria-label="Bölüm"><button class="tg" id="mR" type="button" aria-pressed="true">Rozetler</button><button class="tg" id="mH" type="button" aria-pressed="false">Haberler</button><button class="tg" id="mP" type="button" aria-pressed="false">Promolar</button><button class="tg" id="mM" type="button" aria-pressed="false">Mobiler</button><button class="tg" id="mO" type="button" aria-pressed="false">Oyuncular</button><button class="tg" id="mF" type="button" aria-pressed="false">Fotoğraflar</button><button class="tg" id="mA" type="button" aria-pressed="false">Avatar</button><button class="tg" id="mG" type="button" aria-pressed="false">Görevler</button><button class="tg" id="mS" type="button" aria-pressed="false">Sanatçılar</button><button class="tg" id="mK" type="button" aria-pressed="false">Rozet Çiz</button></div>
   <div class="layout">
     <details class="side" id="side">
       <summary>Filtreler</summary>
@@ -317,6 +318,7 @@ dialog p{margin:0 20px 12px;color:var(--mute)}
   <section id="avs" hidden></section>
   <section id="gs" hidden></section>
   <section id="sns" hidden></section>
+  <section id="pks" hidden></section>
 </div>
 
 <footer class="ft">
@@ -364,6 +366,7 @@ dialog p{margin:0 20px 12px;color:var(--mute)}
 <script src="gorevler.js"></script>
 <script src="gorev-ui.js"></script>
 <script src="sanatci-ui.js"></script>
+<script src="piksel-ui.js"></script>
 <script src="animasyon.js?v=1" defer></script>
 <script src="haber-ui.js"></script>
 <script src="promolar.js"></script>
@@ -894,8 +897,8 @@ var GECMIS_API="https://habbo-gecmis.habboarsiv-api.workers.dev/";
     var r=k==="R",p=k==="P";
     $("usr").hidden=!KULLANICI_SORGU;
     document.querySelector(".layout").hidden=!r;
-    $("ps").hidden=!p;$("ms").hidden=k!=="M";$("hs").hidden=k!=="H";$("os").hidden=k!=="O";$("fts").hidden=k!=="F";$("avs").hidden=k!=="A";$("gs").hidden=k!=="G";$("sns").hidden=k!=="S";
-    ["R","P","M","H","O","F","A","G","S"].forEach(function(x){$("m"+x).setAttribute("aria-pressed",x===k)});
+    $("ps").hidden=!p;$("ms").hidden=k!=="M";$("hs").hidden=k!=="H";$("os").hidden=k!=="O";$("fts").hidden=k!=="F";$("avs").hidden=k!=="A";$("gs").hidden=k!=="G";$("sns").hidden=k!=="S";$("pks").hidden=k!=="K";
+    ["R","P","M","H","O","F","A","G","S","K"].forEach(function(x){$("m"+x).setAttribute("aria-pressed",x===k)});
     document.body.setAttribute("data-sec",k);
     if(p&&!kuruldu){kuruldu=true;kur();ciz()}
     if(k==="M"&&window.MOBI_UI)MOBI_UI.ac();
@@ -904,11 +907,12 @@ var GECMIS_API="https://habbo-gecmis.habboarsiv-api.workers.dev/";
     if(k==="A"&&window.AVATAR_UI)AVATAR_UI.ac();
     if(k==="G"&&window.GOREV_UI)GOREV_UI.ac();
     if(k==="S"&&window.SANATCI_UI)SANATCI_UI.ac();
+    if(k==="K"&&window.PIKSEL_UI)PIKSEL_UI.ac();
   }
-  var HASH={R:"",P:"#promolar",M:"#mobiler",H:"#haberler",O:"#oyuncular",F:"#fotolar",A:"#avatar",G:"#gorevler",S:"#sanatcilar"};
+  var HASH={R:"",P:"#promolar",M:"#mobiler",H:"#haberler",O:"#oyuncular",F:"#fotolar",A:"#avatar",G:"#gorevler",S:"#sanatcilar",K:"#ciz"};
   function modGit(k){mod(k);try{history.replaceState(null,"",location.pathname+location.search+HASH[k])}catch(e){}}
-  ["R","P","M","H","O","F","A","G","S"].forEach(function(x){$("m"+x).onclick=function(){modGit(x)}});
-  var ilk={"#promolar":"P","#mobiler":"M","#haberler":"H","#oyuncular":"O","#fotolar":"F","#avatar":"A","#gorevler":"G","#sanatcilar":"S"}[location.hash];
+  ["R","P","M","H","O","F","A","G","S","K"].forEach(function(x){$("m"+x).onclick=function(){modGit(x)}});
+  var ilk={"#promolar":"P","#mobiler":"M","#haberler":"H","#oyuncular":"O","#fotolar":"F","#avatar":"A","#gorevler":"G","#sanatcilar":"S","#ciz":"K"}[location.hash];
   if(ilk)mod(ilk);
   // Paylaşılan bağlantı (?oyuncu=Ad&otel=tr): Oyuncular sekmesini açıp oyuncuyu otomatik sorgular
   try{
